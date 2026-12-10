@@ -200,7 +200,7 @@ export class Bike3D {
   }
 
   async load(url) {
-    const draco = new DRACOLoader().setDecoderPath('draco/');
+    const draco = new DRACOLoader().setDecoderPath('draco/').preload();
     const gltf = await new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder).loadAsync(url);
     draco.dispose();
     // rider.glb: the rider and his Triton generated with Tripo AI, front along +X, centred, wheels split out by

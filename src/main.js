@@ -255,6 +255,7 @@ function arrive(i) {
   sound.ui('arrive');
   setTimeout(() => sound.ui('paper'), 120);
   const s = stops[i];
+  roomShell.warm(s.room);
   say(`Stop ${i + 1} of ${stops.length}: ${s.place}, ${s.area}. Press E to enter room ${s.room + 1}, ${rooms[s.room].title}. Right arrow to ride on.`);
   if (!reduce) gsap.fromTo(ui.card, { x: narrow.matches ? 0 : 36, y: narrow.matches ? 40 : 0, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.7, ease: 'expo.out' });
   // then its contents settle one after the other, like a label being read
@@ -468,11 +469,17 @@ ride.ready
   .catch((err) => console.error(err))
   .finally(() => body.classList.add('is-loaded'));
 
-async function start(withSound) {
+async function start(withSound, btn) {
   if (state.mode !== 'intro') return;
   state.mode = 'starting';
+  // quicker than the map and the Triton: the button says it is working, and the run waits for them
+  const early = !body.classList.contains('is-loaded');
+  if (early) btn?.setAttribute('aria-busy', 'true');
+  // the sound starts inside the click itself (browsers ask for that)
   if (withSound) await sound.enable().catch(() => sound.disable());
   syncSound();
+  if (early) await ride.ready.catch(() => {});
+  btn?.removeAttribute('aria-busy');
   ui.intro.classList.add('is-leaving');
   ride.st.rpm = 1;
   sound.kick();
@@ -485,5 +492,5 @@ async function start(withSound) {
 }
 ui.intro.addEventListener('click', (e) => {
   const b = e.target.closest('[data-start]');
-  if (b) start(b.dataset.start === 'sound');
+  if (b) start(b.dataset.start === 'sound', b);
 });

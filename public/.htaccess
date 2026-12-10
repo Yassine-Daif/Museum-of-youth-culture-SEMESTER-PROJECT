@@ -1,0 +1,30 @@
+# The Ton-Ups: how long browsers may keep each file (the server already compresses them).
+<IfModule mod_headers.c>
+  # built scripts, styles and fonts carry a hash of their content in their name: they never change, keep them a year
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # models, sounds, pictures and data: an hour, then a quick check that they have not changed
+  <FilesMatch "\.(glb|mp3|webp|jpg|png|svg|json|wasm)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  # the page itself is always checked, so a new version shows at once
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# the same, for servers that have mod_expires rather than mod_headers
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType model/gltf-binary "access plus 1 hour"
+  ExpiresByType audio/mpeg "access plus 1 hour"
+  ExpiresByType image/webp "access plus 1 hour"
+  ExpiresByType application/json "access plus 1 hour"
+  ExpiresByType application/wasm "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

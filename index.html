@@ -7,6 +7,14 @@
     <meta name="description" content="A virtual museum exhibition on the Ton-Ups, Britain’s motorcycle youth culture of the 1950s and 1960s. Ride a Triton café racer across a 1960s road atlas between eight real places, rewind each one to the 1960s and enter eight rooms, each reading one medium." />
     <meta name="theme-color" content="#0d0f14" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- asked for while the scripts download: the map's tile server, the route, and the Triton (low priority) -->
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+    <link rel="preconnect" href="https://www.museumofyouthculture.com" />
+    <link rel="preload" href="https://tiles.openfreemap.org/planet" as="fetch" crossorigin />
+    <link rel="preload" href="route/legs.json" as="fetch" crossorigin />
+    <link rel="preload" href="models/rider.glb" as="fetch" crossorigin fetchpriority="low" />
+    <link rel="preload" href="draco/draco_wasm_wrapper.js" as="fetch" crossorigin fetchpriority="low" />
+    <link rel="preload" href="draco/draco_decoder.wasm" as="fetch" crossorigin fetchpriority="low" />
   </head>
   <body class="is-intro">
     <a class="skip" href="#tools">Skip to the controls</a>
@@ -46,7 +54,7 @@
         <p class="card-why" data-why></p>
         <figure class="card-photo">
           <div class="card-frame">
-            <img data-then-img alt="" />
+            <img data-then-img alt="" fetchpriority="low" decoding="async" />
             <div class="card-now" data-now hidden></div>
           </div>
           <div class="seg" role="group" aria-label="Show the place then or now">

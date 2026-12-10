@@ -17,6 +17,20 @@ const modules = {
   cinema: () => import('./screen.js'),
 };
 
+// The heavy files of each room (models, big textures), fetched in the background at its stop, so the room opens at
+// once. Only fetched, never changed: the browser keeps them and the room's own loaders find them there.
+const WARM = {
+  cafe: ['models/cafe.glb', 'models/pumps.glb', 'models/bike-lod.glb', 'models/rockers.glb', 'models/lorry.glb', 'tex/city.webp', 'tex/city-lights.webp',
+    ...['road', 'forecourt', 'verge'].flatMap((k) => ['col', 'nor', 'rgh'].map((m) => `tex/${k}-${m}.webp`))],
+  jukebox: ['models/jukebox.glb'],
+  photo: ['rooms/darkroom.webp'],
+  machine: ['models/garage.glb', 'models/triton-tripo.glb', 'machine/norvin.webp', 'machine/triton.webp'],
+  memory: ['models/tape.glb'],
+  press: ['models/scooter.glb', 'models/triton-tripo.glb'],
+  cinema: ['models/tv.glb'],
+};
+const warmed = new Set();
+
 export function createRooms({ ride, sound, soundMenu, soundButton, onClose }) {
   const dlg = document.getElementById('room');
   let live = null; // { b, destroy, from }
@@ -197,5 +211,25 @@ export function createRooms({ ride, sound, soundMenu, soundButton, onClose }) {
     onClose(after);
   }
 
-  return { open, close };
+  // after the stop has settled and the page is idle, one file after the other, at low priority
+  function warm(i) {
+    const room = rooms[i];
+    if (!room || warmed.has(room.id) || navigator.connection?.saveData) return;
+    warmed.add(room.id);
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+    setTimeout(
+      () =>
+        idle(async () => {
+          modules[room.id]?.().catch(() => {});
+          for (const url of WARM[room.id] || []) {
+            await fetch(url, { priority: 'low' })
+              .then((r) => r.ok && r.arrayBuffer())
+              .catch(() => {});
+          }
+        }, { timeout: 3000 }),
+      1500,
+    );
+  }
+
+  return { open, close, warm };
 }

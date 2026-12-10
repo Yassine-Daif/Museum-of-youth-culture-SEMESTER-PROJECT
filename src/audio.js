@@ -103,7 +103,7 @@ class Sound {
       this.bus[k] = g;
     }
     for (const k of UI_KINDS) if (this.cfg.ui[k]?.file) this.#buffer(this.cfg.ui[k].file);
-    this.radioEl = this.#stream(RADIO[0].file, this.bus.radio);
+    this.radioEl = this.#stream(RADIO[0].file, this.bus.radio, 'none');
     this.radioEl.addEventListener('ended', () => this.#tune(this.track + 1, true));
     this.loungeEl = this.#stream('audio/lounge.mp3', this.bus.lounge);
     this.loungeEl.loop = true;
@@ -132,9 +132,10 @@ class Sound {
     return this.buffers.get(file);
   }
 
-  #stream(src, bus) {
-    const el = new Audio(src);
-    el.preload = 'auto';
+  #stream(src, bus, preload = 'auto') {
+    const el = new Audio();
+    el.preload = preload;
+    el.src = src;
     this.ctx.createMediaElementSource(el).connect(bus);
     return el;
   }
@@ -169,8 +170,10 @@ class Sound {
   // ---------------------------------------------------------------- switch and level
   async enable() {
     this.on = true;
-    await this.#setup();
+    // the context is made and resumed inside the click (browsers only allow it there), then the engine files are awaited
+    const ready = this.#setup();
     await this.ctx.resume();
+    await ready;
     this.master.gain.setTargetAtTime(this.gain, this.ctx.currentTime, 0.3);
     this.#music();
   }
