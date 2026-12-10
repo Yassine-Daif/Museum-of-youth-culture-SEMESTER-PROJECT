@@ -1,0 +1,324 @@
+/* ---------------------------------------------------------------- the sound menu: an enamel card, like the museum labels */
+.snd {
+  --snd-top: 72px;
+  --snd-right: 16px;
+  position: fixed;
+  inset: var(--snd-top) var(--snd-right) auto auto;
+  z-index: 30;
+  width: min(370px, calc(100vw - 20px));
+  max-height: calc(100dvh - var(--snd-top) - 12px);
+  margin: 0;
+  padding: 1rem 1.15rem 1.2rem;
+  overflow: auto;
+  border: 0;
+  border-radius: 10px;
+  background: var(--enamel);
+  color: var(--ink);
+  box-shadow:
+    0 22px 48px -12px rgba(0, 0, 0, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+  font: 400 1rem/1.4 var(--serif);
+  text-align: left;
+  opacity: 0;
+  translate: 0 -8px;
+  transition:
+    opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    display 0.24s allow-discrete,
+    overlay 0.24s allow-discrete;
+}
+.snd:popover-open {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  .snd:popover-open {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+.snd::backdrop {
+  background: transparent;
+}
+.snd :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.snd-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+.snd-title {
+  margin: 0 auto 0 0;
+  font: 400 2rem/1 var(--display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+/* on and off, as a real switch */
+.snd-power {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  font: 700 0.85rem/1 var(--sign);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.snd-power-track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(22, 23, 28, 0.25);
+  transition: background-color 0.2s;
+}
+.snd-power-track span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: translate 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.snd-power[aria-checked='true'] .snd-power-track {
+  background: var(--red);
+}
+.snd-power[aria-checked='true'] .snd-power-track span {
+  translate: 18px 0;
+}
+.snd-x {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.snd-x:hover {
+  background: rgba(22, 23, 28, 0.1);
+}
+.snd-x svg {
+  width: 18px;
+}
+.snd-set {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.snd-set + .snd-set {
+  margin-top: 1.1rem;
+}
+.snd-legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font: 700 0.82rem/1.2 var(--sign);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red-deep);
+}
+.snd-legend small {
+  margin-left: 0.3rem;
+  font: italic 400 0.85rem/1 var(--serif);
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(22, 23, 28, 0.7);
+}
+/* the three levels: a row each, with a little meter that fills up */
+.snd-opt {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid rgba(22, 23, 28, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.snd-opt + .snd-opt {
+  margin-top: 0.4rem;
+}
+.snd-opt:hover {
+  border-color: rgba(22, 23, 28, 0.4);
+}
+.snd-opt:has(input:checked) {
+  border-color: var(--red);
+  background: #fff;
+}
+.snd-opt:has(input:focus-visible),
+.snd-seg label:has(input:focus-visible) {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.snd input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.snd-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+}
+.snd-bars i {
+  width: 6px;
+  border-radius: 1.5px;
+  background: rgba(22, 23, 28, 0.15);
+}
+.snd-bars i:nth-child(1) {
+  height: 8px;
+}
+.snd-bars i:nth-child(2) {
+  height: 14px;
+}
+.snd-bars i:nth-child(3) {
+  height: 20px;
+}
+.snd-bars i.on {
+  background: var(--ink);
+}
+.snd-opt:has(input:checked) .snd-bars i.on {
+  background: var(--red);
+}
+.snd-opt-text b {
+  display: block;
+  font: 700 1.05rem/1.1 var(--sign);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.snd-opt-text small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: rgba(22, 23, 28, 0.78);
+}
+/* the voices: one row of four */
+.snd-seg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(22, 23, 28, 0.1);
+}
+.snd-seg label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  border-radius: 999px;
+  font: 700 0.85rem/1 var(--sign);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.snd-seg label:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.snd-seg label:has(input:checked) {
+  background: var(--ink);
+  color: var(--enamel);
+}
+/* while the sound is off, the choices still work (choosing one switches the sound on) but read as resting */
+.snd.is-off .snd-set {
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .snd,
+  .snd-power-track span {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- the buttons that open it */
+.tool.snd-btn,
+.rm-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+.snd-btn svg,
+.rm-sound svg {
+  width: 18px;
+  flex: none;
+}
+.snd-btn .snd-btn-chev,
+.rm-sound .snd-btn-chev {
+  width: 11px;
+  transition: rotate 0.2s;
+}
+.snd-btn-text b {
+  font-weight: 700;
+  color: var(--sodium);
+}
+.snd-btn:hover .snd-btn-text b {
+  color: inherit;
+}
+.tools .snd-btn {
+  padding: 0 0.9rem 0 0.7rem;
+}
+.rm-sound {
+  padding: 0.55rem 0.9rem 0.55rem 0.8rem;
+  border-radius: 999px;
+  background: var(--room-btn, rgba(243, 237, 220, 0.1));
+  font: 700 0.85rem/1 var(--sign);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.rm-sound:hover {
+  background: var(--room-btn-hover, rgba(243, 237, 220, 0.2));
+}
+.rm-sound .snd-btn-text b {
+  color: inherit;
+  opacity: 0.75;
+}
+@media (max-width: 860px) {
+  .snd-btn-what {
+    display: none;
+  }
+}
+/* on a phone the bar is short of room: the switch inside the menu does the muting */
+@media (max-width: 480px) {
+  .volume [data-sound] {
+    display: none;
+  }
+  .tools .snd-btn {
+    gap: 0.35rem;
+    padding: 0 0.7rem 0 0.6rem;
+  }
+  .tools .snd-btn .snd-btn-chev {
+    display: none;
+  }
+  .tools {
+    gap: 0.35rem;
+  }
+  .tools .tool {
+    padding: 0 0.7rem;
+    letter-spacing: 0.08em;
+  }
+}
+@media (max-width: 380px) {
+  .tools .snd-btn-text {
+    display: none;
+  }
+}

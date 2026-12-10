@@ -1,0 +1,271 @@
+/* Room 7: an editor's desk. A front page on the left, the type case and two miniatures on the right */
+.pr-desk {
+  background:
+    radial-gradient(70% 60% at 35% 30%, rgba(255, 214, 160, 0.16), transparent 70%),
+    repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 9px),
+    linear-gradient(170deg, #4a2f1d 0%, #2e1d12 55%, #1d120b 100%);
+}
+
+/* ---------------------------------------------------------------- the front page */
+.pr-page {
+  --ink: #141414;
+  position: absolute;
+  top: 50%;
+  left: 4%;
+  width: 56%;
+  max-height: 92%;
+  translate: 0 -50%;
+  overflow: hidden;
+  padding: 1rem 1.2rem 1.2rem;
+  background:
+    radial-gradient(120% 90% at 20% 10%, rgba(255, 255, 255, 0.4), transparent 60%),
+    #e8e0cc;
+  color: var(--ink);
+  rotate: -1.6deg;
+  box-shadow: 0 2px 0 #cfc5ad, 0 30px 50px rgba(0, 0, 0, 0.55);
+}
+.pr-mast {
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+.pr-mast-name {
+  margin: 0;
+  font: 400 clamp(1.6rem, 2.6vw, 2.6rem)/1 var(--display);
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.pr-mast-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.3rem 0 0;
+  font: 400 0.66rem/1.2 var(--type);
+  text-transform: uppercase;
+}
+.pr-head {
+  margin: 0;
+  font: 400 clamp(2rem, 3.6vw, 3.6rem)/0.92 var(--display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transition: font-size 0.4s, letter-spacing 0.4s;
+}
+.pr-slot {
+  display: inline-block;
+}
+.pr-deck {
+  margin: 0.45rem 0 0.7rem;
+  font: 700 clamp(1rem, 1.3vw, 1.25rem)/1.2 var(--serif);
+}
+.pr-deck .pr-slot {
+  text-transform: uppercase;
+}
+.pr-cols {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 0.9rem;
+  border-top: 1px solid var(--ink);
+  padding-top: 0.6rem;
+}
+.pr-photo {
+  position: relative;
+  margin: 0;
+}
+.pr-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1) contrast(1.15);
+}
+.pr-photo figcaption {
+  margin-top: 0.3rem;
+  font: italic 400 0.72rem/1.3 var(--serif);
+}
+.pr-body {
+  margin: 0;
+  font: 400 clamp(0.86rem, 0.95vw, 1rem)/1.5 var(--serif);
+  column-rule: 1px solid rgba(0, 0, 0, 0.2);
+}
+.pr-body::first-letter {
+  float: left;
+  font: 400 2.6em/0.8 var(--display);
+  margin: 0.08em 0.08em 0 0;
+}
+.pr-stamp {
+  position: absolute;
+  z-index: 1;
+  top: 0.6rem;
+  right: 0.6rem;
+  margin: 0;
+  background: rgba(232, 224, 204, 0.88);
+  padding: 0.2rem 0.5rem;
+  border: 3px solid var(--red);
+  color: var(--red);
+  font: 400 1.1rem/1 var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: 8deg;
+  opacity: 0;
+  scale: 1.6;
+  transition: opacity 0.3s, scale 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+/* the louder the words, the louder the page */
+.pr-page[data-heat='2'] .pr-head {
+  font-size: clamp(2.3rem, 4.1vw, 4.1rem);
+}
+.pr-page[data-heat='3'] .pr-head {
+  font-size: clamp(2.6rem, 4.6vw, 4.6rem);
+  letter-spacing: -0.005em;
+}
+.pr-page[data-heat='3'] .pr-deck {
+  color: #fff;
+  background: var(--ink);
+  padding: 0.2rem 0.4rem;
+}
+.pr-page[data-heat='2'] .pr-stamp,
+.pr-page[data-heat='3'] .pr-stamp {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ---------------------------------------------------------------- the type case: metal slugs, calm or loud */
+.pr-case {
+  position: absolute;
+  z-index: 2;
+  right: 4%;
+  bottom: 6%;
+  width: 34%;
+  padding: 0.8rem 0.9rem 0.9rem;
+  background: linear-gradient(180deg, #2a2420, #1a1612);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 34px rgba(0, 0, 0, 0.55);
+  color: #e9e1ce;
+}
+.pr-case-title {
+  margin: 0 0 0.55rem;
+  font: 700 0.68rem/1 var(--sign);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.pr-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+.pr-slug {
+  padding: 0.5rem 0.4rem;
+  background: linear-gradient(180deg, #b9b2a6, #8c867c);
+  color: #1b1b1b;
+  font: 400 1.05rem/1 var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 0 #4f4a43;
+  transition: translate 0.12s, box-shadow 0.12s, background 0.2s;
+}
+.pr-slug:hover {
+  background: linear-gradient(180deg, #d0c9bd, #a29b90);
+}
+.pr-slug.is-loud {
+  color: #7a100c;
+}
+.pr-slug.is-set {
+  translate: 0 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 0 #4f4a43, 0 0 0 2px var(--red);
+}
+.pr-meter {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
+  font: 400 0.66rem/1 var(--type);
+  text-transform: uppercase;
+}
+.pr-meter i {
+  height: 6px;
+  background: linear-gradient(90deg, #6f8f5a, #d9a23a, var(--red));
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--k, 0) * 100%), rgba(0, 0, 0, 0.18) 0);
+  mask-image: linear-gradient(90deg, #000 calc(var(--k, 0) * 100%), rgba(0, 0, 0, 0.18) 0);
+  transition: -webkit-mask-position 0.4s;
+}
+
+/* ---------------------------------------------------------------- miniatures and newsreel */
+.pr-gl {
+  position: absolute;
+  top: 2%;
+  right: 1%;
+  width: 40%;
+  height: 46%;
+  display: block;
+  pointer-events: none;
+}
+.pr-reel {
+  position: absolute;
+  right: 4%;
+  top: 48%;
+  width: 34%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.7rem;
+}
+.pr-run {
+  padding: 0.6rem 0.9rem;
+  background: var(--red);
+  color: #fff;
+  font: 700 0.74rem/1 var(--sign);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 0 #6d0f0c;
+}
+.pr-reel-cap {
+  margin: 0;
+  font: 400 0.68rem/1.35 var(--type);
+  color: rgba(233, 225, 206, 0.8);
+}
+.pr-reel.is-on {
+  z-index: 4;
+  top: 6%;
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  box-shadow: 0 0 0 6px #e8e0cc, 0 24px 40px rgba(0, 0, 0, 0.6);
+}
+.pr-reel.is-on iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 900px) {
+  .pr-page {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    margin: 12px;
+  }
+  .pr-desk {
+    height: auto;
+    min-height: 62vh;
+    padding-bottom: 12px;
+  }
+  .pr-case,
+  .pr-reel {
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin: 12px;
+  }
+  .pr-gl {
+    display: none;
+  }
+}
+.pr-photo figcaption small {
+  display: block;
+  font: 400 0.6rem/1.3 var(--type);
+  font-style: normal;
+  opacity: 0.7;
+}

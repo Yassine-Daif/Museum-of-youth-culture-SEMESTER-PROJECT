@@ -1,0 +1,106 @@
+[
+  {
+    "id": "ryan",
+    "label": "Ryan (Edge, naturel)",
+    "engine": "Microsoft Edge neural TTS",
+    "quote": {
+      "file": "audio/voices/ryan-quote.mp3",
+      "dur": 3.05
+    },
+    "after": {
+      "file": "audio/voices/ryan-after.mp3",
+      "dur": 8.17
+    }
+  },
+  {
+    "id": "ryan-old",
+    "label": "Ryan plus lent et grave",
+    "engine": "Microsoft Edge neural TTS",
+    "quote": {
+      "file": "audio/voices/ryan-old-quote.mp3",
+      "dur": 3.47
+    },
+    "after": {
+      "file": "audio/voices/ryan-old-after.mp3",
+      "dur": 9.3
+    }
+  },
+  {
+    "id": "thomas",
+    "label": "Thomas (Edge, naturel)",
+    "engine": "Microsoft Edge neural TTS",
+    "quote": {
+      "file": "audio/voices/thomas-quote.mp3",
+      "dur": 2.97
+    },
+    "after": {
+      "file": "audio/voices/thomas-after.mp3",
+      "dur": 8.19
+    }
+  },
+  {
+    "id": "thomas-old",
+    "label": "Thomas plus âgé",
+    "engine": "Microsoft Edge neural TTS",
+    "quote": {
+      "file": "audio/voices/thomas-old-quote.mp3",
+      "dur": 3.46
+    },
+    "after": {
+      "file": "audio/voices/thomas-old-after.mp3",
+      "dur": 9.52
+    }
+  },
+  {
+    "id": "george",
+    "label": "George (Kokoro)",
+    "engine": "Kokoro TTS",
+    "quote": {
+      "file": "audio/voices/george-quote.mp3",
+      "dur": 4.04
+    },
+    "after": {
+      "file": "audio/voices/george-after.mp3",
+      "dur": 8.58
+    }
+  },
+  {
+    "id": "lewis",
+    "label": "Lewis (Kokoro)",
+    "engine": "Kokoro TTS",
+    "quote": {
+      "file": "audio/voices/lewis-quote.mp3",
+      "dur": 3.79
+    },
+    "after": {
+      "file": "audio/voices/lewis-after.mp3",
+      "dur": 8.3
+    }
+  },
+  {
+    "id": "fable",
+    "label": "Fable (Kokoro)",
+    "engine": "Kokoro TTS",
+    "quote": {
+      "file": "audio/voices/fable-quote.mp3",
+      "dur": 3.85
+    },
+    "after": {
+      "file": "audio/voices/fable-after.mp3",
+      "dur": 7.5
+    }
+  },
+  {
+    "id": "daniel",
+    "label": "Daniel (Kokoro)",
+    "engine": "Kokoro TTS",
+    "quote": {
+      "file": "audio/voices/daniel-quote.mp3",
+      "dur": 3.24
+    },
+    "after": {
+      "file": "audio/voices/daniel-after.mp3",
+      "dur": 7.15
+    }
+  }
+]

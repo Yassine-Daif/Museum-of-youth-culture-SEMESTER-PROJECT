@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The Ton-Ups · The Night Run · A virtual exhibition</title>
+    <meta name="description" content="A virtual museum exhibition on the Ton-Ups, Britain’s motorcycle youth culture of the 1950s and 1960s. Ride a Triton café racer across a 1960s road atlas between eight real places, rewind each one to the 1960s and enter eight rooms, each reading one medium." />
+    <meta name="theme-color" content="#0d0f14" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="is-intro">
+    <a class="skip" href="#tools">Skip to the controls</a>
+
+    <main class="stage" id="stage" aria-label="The night run">
+      <!-- THE BOARD: a 1960s road atlas on the table, the Triton as the playing piece -->
+      <div class="layer map" data-map aria-label="Road atlas of the run"></div>
+      <canvas class="layer bike" data-bike aria-hidden="true"></canvas>
+      <span class="layer table" aria-hidden="true"></span>
+
+      <header class="top">
+        <p class="top-title" aria-hidden="true">The Ton-Ups</p>
+        <ol class="dots" data-dots aria-label="Stops reached"></ol>
+        <div class="tools" id="tools">
+        <div class="volume">
+          <button class="tool" type="button" aria-pressed="false" data-sound>
+            <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="sr" data-sound-label>Sound off</span>
+          </button>
+          <button class="tool snd-btn" type="button" popovertarget="sound-menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="2.5" y="13" width="5" height="3.4" rx="1.2" fill="currentColor"/><rect x="9.5" y="7" width="5" height="3.4" rx="1.2" fill="currentColor"/><rect x="16.5" y="15" width="5" height="3.4" rx="1.2" fill="currentColor"/></svg>
+            <span class="snd-btn-text"><span class="snd-btn-what">Sound ·</span> <b data-sound-level>Off</b></span>
+            <svg class="snd-btn-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+          <button class="tool" type="button" data-open-credits><span class="tool-text">Credits</span></button>
+        </div>
+      </header>
+
+      <!-- AT A STOP: the museum card -->
+      <aside class="card" data-card aria-labelledby="card-place">
+        <div class="card-body">
+        <p class="card-kicker"><span data-stopn>Stop 1 of 8</span> · <span data-plate>North Circular Road, N.W.10</span></p>
+        <h1 class="card-place" id="card-place" data-place>Ace Cafe</h1>
+        <p class="card-area" data-area></p>
+        <p class="card-why" data-why></p>
+        <figure class="card-photo">
+          <div class="card-frame">
+            <img data-then-img alt="" />
+            <div class="card-now" data-now hidden></div>
+          </div>
+          <div class="seg" role="group" aria-label="Show the place then or now">
+            <button type="button" aria-pressed="true" data-view="then">Then · <span data-then-year>1960s</span></button>
+            <button type="button" aria-pressed="false" data-view="now">Now</button>
+          </div>
+          <figcaption class="card-cap"><b data-then-title></b><span class="card-medium">Medium: <span data-then-medium></span></span><span data-then-look></span><span class="card-credit" data-then-credit></span><span data-then-elsewhere hidden></span></figcaption>
+        </figure>
+        </div>
+        <div class="card-foot">
+        <button class="card-enter" type="button" data-enter><span class="card-enter-text">Enter room <span data-room-n>1</span> · <span data-room-title>The Café</span></span><kbd>E</kbd></button>
+        <div class="card-road">
+          <button class="card-next" type="button" data-next></button>
+          <button class="card-back" type="button" data-back hidden></button>
+        </div>
+        </div>
+      </aside>
+
+      <!-- RIDING A LEG: hold to ride -->
+      <div class="ride-hud">
+        <aside class="note" data-note aria-live="polite">
+          <p class="note-kicker">Roadside note</p>
+          <p class="note-title" data-note-title></p>
+          <p class="note-text" data-note-text></p>
+        </aside>
+        <div class="plate-wrap">
+          <div class="plate-ride" data-plate-ride>
+            <p class="plate-leg"><span data-leg>Ace Cafe to Busy Bee</span></p>
+            <span class="plate-bar" aria-hidden="true"><span data-bar></span></span>
+            <p class="plate-read"><span class="plate-speedo"><b data-mph>0</b> mph</span><span class="plate-road" data-road>A41</span></p>
+            <div class="plate-btns">
+              <button class="plate-hold" type="button" data-throttle><span class="plate-hold-dot" aria-hidden="true"></span>Hold the throttle</button>
+              <button class="plate-go" type="button" data-ride-all>Ride there <span class="plate-arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="plate-under">
+            <button class="radio" type="button" data-radio title="Change the record">
+              <span class="radio-dial" aria-hidden="true"><i></i>208</span>
+              <span class="radio-text"><span class="radio-kicker">On the radio</span><span class="radio-now" data-radio-now></span></span>
+              <span class="radio-next" aria-hidden="true">Next</span>
+            </button>
+            <button class="plate-skip" type="button" data-skip>Skip to the stop <kbd>Esc</kbd></button>
+          </div>
+        </div>
+        <p class="ton" aria-hidden="true"><span>The</span> Ton</p>
+      </div>
+
+      <p class="credit-line" data-credit-line></p>
+      <p class="sr" aria-live="assertive" data-announce></p>
+    </main>
+
+    <!-- Intro: over the atlas and the idling Triton -->
+    <div class="intro" id="intro" role="region" aria-labelledby="intro-title">
+      <div class="intro-inner">
+        <p class="intro-kicker">A virtual exhibition · Britain, 1955–1969</p>
+        <h2 id="intro-title" class="intro-title"><span>The</span> Ton-Ups</h2>
+        <p class="intro-lede">Leather, rock ’n’ roll and a hundred miles an hour. Ride a Triton through the night between eight real places of the story, rewind each one to the 1960s, and enter its room: one place, one medium to read.</p>
+        <div class="intro-actions">
+          <button class="kick" type="button" data-start="sound"><span class="kick-label">Kick-start</span><small>sound on</small></button>
+          <button class="quiet" type="button" data-start="silent">Ride in silence</button>
+        </div>
+        <p class="intro-how">Drag the map to look around · <kbd>E</kbd> enter a room · <kbd>→</kbd> ride on · <kbd>Esc</kbd> skip</p>
+      </div>
+      <p class="intro-foot">Rider and Triton: 3D model generated with Tripo AI · Map © OpenStreetMap contributors · <button type="button" class="link" data-open-credits>Credits &amp; legal notice</button></p>
+    </div>
+
+    <dialog class="sheet sheet--wide" id="credits" aria-labelledby="credits-title">
+      <div class="sheet-head">
+        <h2 id="credits-title">Credits &amp; legal notice</h2>
+        <button class="btn-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="legal">
+        <section>
+          <h3>About this site</h3>
+          <p>A student project for the English module of the BUT MMI (Métiers du Multimédia et de l’Internet), IUT de Troyes. Educational and non-commercial. Source code: <a href="https://github.com/Yassine-Daif/Museum-of-youth-culture-SEMESTER-PROJECT" target="_blank" rel="noopener">GitHub repository</a>. Hosting: IUT de Troyes student server (mmi-troyes.fr).</p>
+        </section>
+        <section>
+          <h3>Inspiration</h3>
+          <p>The ride-and-rewind idea is inspired by <a href="https://artsandculture.google.com/experiment/route-66-rewind/UgHweD53pyZKiA" target="_blank" rel="noopener">Route 66 Rewind</a>, an experiment by Google Arts &amp; Culture. No code or assets from it are used here.</p>
+        </section>
+        <section>
+          <h3>Content</h3>
+          <p>Texts written for this exhibition from Bill Osgerby, <a href="https://www.museumofyouthculture.com/the-ton-ups/" target="_blank" rel="noopener">“The Ton-Ups”</a>, Museum of Youth Culture (Subcultures Network); from Stanley Cohen, <em>Folk Devils and Moral Panics</em> (1972); and from the Museum of Youth Culture feature on Dick Bennett and the 59 Club.</p>
+        </section>
+        <section>
+          <h3>Images and film</h3>
+          <ul>
+            <li>Archive photographs: 59 Club Archive and Dick Bennett collection, Museum of Youth Culture, shown from museumofyouthculture.com for education.</li>
+            <li>Triton photograph: Mark Robinson, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, via Wikimedia Commons.</li>
+            <li>Busy Bee, 1964: photograph by Terry Spencer, held by the <a href="https://www.londonmuseum.org.uk/collections/v/object-743546/rockers-at-the-busy-bee-transport-cafe-watford/" target="_blank" rel="noopener">London Museum</a> (linked, not reproduced).</li>
+            <li>Newsreel “Ton-Up Boys Service”, British Movietone, 1962, via AP Archive. Music and trailers embedded from YouTube; rights remain with their owners.</li>
+            <li>3D models generated with <a href="https://www.tripo3d.ai/" target="_blank" rel="noopener">Tripo AI</a> for this exhibition, then cleaned and lightened in Blender: the rider and his Triton, the Triton in parts, the jukebox, the tape recorder, the television, the scooter and the garage furniture. Garage wall and floor textures: Poly Haven, CC0.</li>
+            <li>Darkroom bench (room 4): an image generated with Tripo AI (GPT Image). It sets the scene and is not an archive document.</li>
+            <li>The town behind the Ace Cafe (room 1): an image generated with Tripo AI (GPT Image), north-west London around 1960 as a backdrop. It sets the scene and is not an archive document. Road, forecourt and verge textures: Poly Haven, CC0.</li>
+            <li>Jacket room: “Ace Cafe Rockers Reunion 2014” by REDMAXSPEEDSHOP.COM, <a href="https://www.flickr.com/photos/redmaxspeedshop/15064504578/" target="_blank" rel="noopener">Flickr</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, cropped and cut out; “Pin Up man” by Leo Herbert, <a href="https://www.flickr.com/photos/leoherbert/7999312817/" target="_blank" rel="noopener">Flickr</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/" target="_blank" rel="noopener">CC BY-NC-SA 2.0</a>, cut out. The cut-outs are shared under the same licences.</li>
+            <li>Jacket room, 1960s and 1970s backs (“Brian the Rocker”, “Wot! No bike?”, the Fifty Nine Club back): photographers unknown, collected in the exhibition’s research deck; sources to be confirmed, shown for education.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Sound</h3>
+          <ul>
+            <li>Engine idle: “Police motorbike engine”, Work With Sounds / Technical Museum of Slovenia, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, via Wikimedia Commons. Looped and pitched with the revs.</li>
+            <li>Start-up: “Kawasaki ER-5” by OllemanW, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via Wikimedia Commons. Excerpt.</li>
+            <li>On the radio while riding: “Black Denim Trousers and Motorcycle Boots” (The Cheers, 1955), “Be-Bop-A-Lula” (Gene Vincent and His Blue Caps, 1956), “Maybellene” (Chuck Berry, 1955), “Rock Around the Clock” (Bill Haley and His Comets, 1954). 78 rpm transfers from the Internet Archive’s Great 78 Project. Rights remain with their holders; used here for a university exercise only.</li>
+            <li>Ambient music: “Backbay Lounge” by Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</li>
+            <li>Voices on the tape (room 6): synthetic British voices, Microsoft Edge neural text-to-speech or Kokoro (Apache 2.0). They read the words quoted from the interview; they are not the interviewee’s voice.</li>
+            <li>Interface sounds: Kenney audio packs (Interface Sounds, UI Audio, RPG Audio, Impact Sounds), <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. Wind: filtered noise made in the browser.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Maps and places</h3>
+          <ul>
+            <li>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Vector tiles: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, OpenMapTiles schema. Drawn here in the manner of a 1960s road atlas.</li>
+            <li>Routes computed with <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> on roads that existed in the 1960s (motorways opened later are avoided).</li>
+            <li>Street View imagery © Google, embedded from Google Maps.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Type and code</h3>
+          <p>League Gothic, Barlow Condensed, Libre Caslon Text and Courier Prime (SIL Open Font License), self-hosted. three.js, MapLibre GL JS, GSAP.</p>
+        </section>
+        <section>
+          <h3>Privacy</h3>
+          <p>This site sets no cookies and collects no data. Embedded Google Street View and YouTube (privacy-enhanced mode) content is loaded from Google, which may set its own cookies. Sounds are loaded from Wikimedia Commons.</p>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog class="room" id="room" aria-labelledby="room-title"></dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

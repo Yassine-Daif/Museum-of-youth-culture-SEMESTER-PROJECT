@@ -1,0 +1,477 @@
+/* Room 8: a rainy night in the café, the set in the corner, the reel of years along the bottom */
+.sc-plate {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #120d0a;
+}
+.sc-scene {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  /* dark wood panelling, warm where the lamp falls */
+  background:
+    radial-gradient(55% 70% at 22% 30%, rgba(255, 170, 90, 0.2), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 86px),
+    linear-gradient(180deg, #3a2417 0%, #26170e 70%);
+}
+
+/* the window: street lights blurred by the rain, a neon sign */
+.sc-window {
+  position: absolute;
+  top: 7%;
+  right: 5%;
+  width: 46%;
+  height: 52%;
+  overflow: hidden;
+  background:
+    radial-gradient(5% 7% at 20% 72%, rgba(255, 190, 90, 0.8), transparent 70%),
+    radial-gradient(4% 5% at 62% 80%, rgba(255, 40, 30, 0.75), transparent 70%),
+    radial-gradient(4% 5% at 70% 80%, rgba(255, 40, 30, 0.7), transparent 70%),
+    radial-gradient(8% 11% at 86% 58%, rgba(255, 220, 150, 0.45), transparent 70%),
+    radial-gradient(6% 8% at 40% 62%, rgba(150, 190, 255, 0.4), transparent 70%),
+    linear-gradient(180deg, #0a0f1c 0%, #101a2c 60%, #1a2030 100%);
+  box-shadow:
+    inset 0 0 0 10px #2b1a10,
+    inset 0 0 0 12px #5a3a22,
+    inset 0 0 40px rgba(0, 0, 0, 0.8);
+  filter: saturate(1.1);
+}
+.sc-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(2px);
+  background: linear-gradient(90deg, transparent 49.6%, #2b1a10 49.6% 50.4%, transparent 50.4%);
+}
+.sc-neon {
+  position: absolute;
+  z-index: 1;
+  top: 16%;
+  left: 50%;
+  translate: -50% 0;
+  font: 400 clamp(2.6rem, 5vw, 4.8rem)/1 var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd9d0;
+  text-shadow:
+    0 0 4px #ff6a55,
+    0 0 12px #ff2a1c,
+    0 0 28px #e0140c,
+    0 0 60px rgba(224, 20, 12, 0.7);
+  animation: sc-neon 7s steps(1) infinite;
+}
+@keyframes sc-neon {
+  0%, 61%, 64%, 100% { opacity: 1; }
+  62%, 63.5% { opacity: 0.35; }
+}
+.sc-rain {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* lino floor, in perspective */
+.sc-floor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 40%;
+  background:
+    linear-gradient(180deg, rgba(18, 13, 10, 0.95), transparent 40%),
+    repeating-conic-gradient(#d8ccb2 0 25%, #1d1713 0 50%) 0 0 / 46px 46px;
+  transform: perspective(500px) rotateX(58deg);
+  transform-origin: 50% 100%;
+  filter: brightness(0.32) sepia(0.4);
+}
+.sc-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.sc-tube {
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 9% / 12%;
+  background: #000;
+  box-shadow: 0 0 30px rgba(150, 180, 255, 0.35);
+  transform-origin: 50% 50%;
+}
+.sc-tube iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* the film as a valve set showed it */
+  filter: grayscale(1) contrast(1.1);
+}
+
+/* a listing card pinned by the window */
+.sc-listing {
+  position: absolute;
+  z-index: 3;
+  left: 4%;
+  top: 7%;
+  width: min(28%, 250px);
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  background: #efe7d3;
+  color: var(--ink);
+  font: 400 0.78rem/1.4 var(--type);
+  rotate: -2deg;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+.sc-listing b {
+  font: 400 1.15rem/1 var(--display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* film cans on the table edge */
+.sc-cans {
+  position: absolute;
+  z-index: 3;
+  right: 5%;
+  bottom: 7%;
+  display: flex;
+  gap: 1rem;
+}
+.sc-can {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  color: #efe7d3;
+}
+.sc-can-lid {
+  display: grid;
+  place-content: center;
+  width: clamp(96px, 8.5vw, 128px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 0.6rem;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 54%, rgba(0, 0, 0, 0.25) 55% 57%, transparent 58%),
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.45), transparent 45%),
+    var(--can);
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 255, 255, 0.18),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.4),
+    0 10px 18px rgba(0, 0, 0, 0.55);
+  text-align: center;
+  transition: translate 0.2s, box-shadow 0.2s;
+}
+.sc-can-lid b {
+  font: 400 0.95rem/0.95 var(--display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.sc-can-lid i {
+  font: 400 0.7rem/1.2 var(--type);
+  font-style: normal;
+}
+.sc-can-who {
+  font: 400 0.64rem/1.2 var(--type);
+  opacity: 0.75;
+}
+.sc-can:hover .sc-can-lid {
+  translate: 0 -4px;
+}
+.sc-can.is-on .sc-can-lid {
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 255, 255, 0.3),
+    0 0 0 3px #efe7d3,
+    0 10px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* the reel of years: 35 mm stock with sprocket holes */
+.sc-reel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  background: #0b0908;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sc-run {
+  max-width: 9.5rem;
+  padding: 0.7rem 0.8rem;
+  background: var(--red);
+  color: #fff;
+  font: 700 0.72rem/1.2 var(--sign);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 0 #6d0f0c;
+}
+.sc-strip {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 14px 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, #e9e1ce 7px 15px, transparent 15px 22px) 0 3px / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 7px, #e9e1ce 7px 15px, transparent 15px 22px) 0 calc(100% - 3px) / 100% 7px no-repeat,
+    #050404;
+  background-attachment: local;
+  cursor: grab;
+}
+.sc-frame {
+  flex: 0 0 clamp(190px, 17vw, 240px);
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  padding: 0.55rem 0.7rem;
+  background: #1a1613;
+  color: rgba(233, 225, 206, 0.55);
+  transition: background 0.3s, color 0.3s;
+}
+.sc-frame b {
+  font: 400 1.7rem/1 var(--display);
+  color: rgba(233, 225, 206, 0.8);
+}
+.sc-frame strong {
+  font: 700 0.8rem/1.2 var(--serif);
+}
+.sc-frame span {
+  font: 400 0.72rem/1.35 var(--serif);
+}
+.sc-frame.is-lit {
+  background: #e9e1ce;
+  color: var(--ink);
+}
+.sc-frame.is-lit b {
+  color: var(--red);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-neon {
+    animation: none;
+  }
+}
+@media (max-width: 900px) {
+  .sc-plate {
+    position: relative;
+    min-height: 80vh;
+  }
+  .sc-window {
+    width: 60%;
+  }
+  .sc-listing {
+    width: 52%;
+  }
+  .sc-reel {
+    grid-template-columns: 1fr;
+  }
+  .sc-run {
+    max-width: none;
+  }
+}
+
+/* ---------------------------------------------------------------- redesign: the set is the room */
+.sc-window {
+  top: 6%;
+  right: 4%;
+  width: 38%;
+  height: 50%;
+}
+.sc-listing {
+  left: 3%;
+  top: 5%;
+  width: min(26%, 240px);
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 0.85rem 0.8rem;
+  font: 400 0.76rem/1.4 var(--serif);
+  rotate: -1.5deg;
+}
+.sc-listing-k {
+  font: 700 0.62rem/1.2 var(--sign);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.sc-listing b {
+  font: 400 1.3rem/1 var(--display);
+}
+/* two cinema tickets on the café table: pick one and the set warms up */
+.sc-tickets {
+  position: absolute;
+  z-index: 4;
+  right: 4%;
+  bottom: 7%;
+  display: grid;
+  gap: 0.6rem;
+  width: min(36%, 300px);
+}
+.sc-ticket {
+  --can: var(--red);
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  align-items: stretch;
+  min-height: 58px;
+  text-align: left;
+  background: #efe7d3;
+  color: var(--ink);
+  /* the notched edges of a roll ticket */
+  -webkit-mask: radial-gradient(circle 6px at 2.6rem 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 6px at 2.6rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 6px at 2.6rem 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 6px at 2.6rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5));
+  rotate: var(--tilt, -1.5deg);
+  transition: translate 0.3s var(--ease-out), rotate 0.3s var(--ease-out), background-color 0.25s;
+}
+.sc-ticket:nth-child(2) {
+  --tilt: 1.2deg;
+}
+.sc-ticket-stub {
+  display: grid;
+  place-items: center;
+  background: var(--can);
+  color: #fff;
+  font: 400 1.6rem/1 var(--display);
+  border-right: 2px dashed rgba(239, 231, 211, 0.7);
+}
+.sc-ticket-body {
+  display: grid;
+  align-content: center;
+  gap: 0.15rem;
+  padding: 0.45rem 0.8rem;
+}
+.sc-ticket-body b {
+  font: 400 1.35rem/1 var(--display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.sc-ticket-body i {
+  font: italic 0.74rem/1.25 var(--serif);
+  opacity: 0.75;
+}
+@media (hover: hover) {
+  .sc-ticket:hover {
+    translate: -6px -2px;
+    rotate: 0deg;
+  }
+}
+.sc-ticket.is-on {
+  background: #fff8e6;
+  rotate: 0deg;
+  translate: -10px 0;
+}
+.sc-ticket.is-on .sc-ticket-body b {
+  color: var(--can);
+}
+/* the reel: frames brighten under the pointer too */
+.sc-frame {
+  cursor: default;
+}
+@media (hover: hover) {
+  .sc-frame:hover:not(.is-lit) {
+    background: #2a231d;
+    color: rgba(233, 225, 206, 0.85);
+  }
+}
+.sc-run {
+  transition: translate 0.2s var(--ease-out), box-shadow 0.2s;
+}
+.sc-run:hover {
+  translate: 0 -2px;
+  box-shadow: 0 5px 0 #6d0f0c;
+}
+.sc-run:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 #6d0f0c;
+}
+/* your night, in the label column: the run in three numbers */
+.sc-night {
+  padding: 1rem 1.1rem 1.05rem;
+  background: var(--ink);
+  color: var(--enamel);
+  box-shadow: 0 14px 28px -14px rgba(30, 20, 10, 0.55);
+}
+.sc-night-k {
+  margin: 0 0 0.6rem;
+  font: 700 0.7rem/1.2 var(--sign);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e9b765;
+}
+.sc-night dl {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+.sc-night dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px dashed rgba(243, 237, 220, 0.18);
+  font: 400 0.82rem/1.2 var(--type);
+}
+.sc-night dd {
+  margin: 0;
+  font: 400 1.2rem/1 var(--display);
+  letter-spacing: 0.03em;
+}
+.sc-night-end {
+  margin: 0.7rem 0 0;
+  font: italic 0.86rem/1.4 var(--serif);
+  opacity: 0.8;
+}
+@media (max-width: 900px) {
+  .sc-tickets {
+    width: 56%;
+  }
+}
+@media (max-width: 900px) {
+  .sc-listing {
+    left: 4%;
+    right: 4%;
+    top: 3%;
+    width: auto;
+    rotate: 0deg;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.72rem;
+  }
+  .sc-listing b {
+    font-size: 1.1rem;
+  }
+  .sc-tickets {
+    left: 4%;
+    right: 4%;
+    bottom: 3%;
+    width: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .sc-ticket {
+    grid-template-columns: 2rem 1fr;
+    min-height: 52px;
+    -webkit-mask: radial-gradient(circle 5px at 2rem 0, transparent 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle 5px at 2rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 5px at 2rem 0, transparent 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle 5px at 2rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  .sc-ticket-stub {
+    font-size: 1.2rem;
+  }
+  .sc-ticket-body {
+    padding: 0.35rem 0.5rem;
+  }
+  .sc-ticket-body b {
+    font-size: 1rem;
+  }
+  .sc-ticket-body i {
+    font-size: 0.66rem;
+  }
+  .sc-ticket.is-on {
+    translate: 0 -4px;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "ton-ups-museum",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The Ton-Ups: a virtual museum exhibition on Britain's 1950s-60s motorcycle youth culture.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/courier-prime": "^5.3.0",
+    "@fontsource/league-gothic": "^5.3.0",
+    "@fontsource/libre-caslon-text": "^5.3.0",
+    "gsap": "^3.15.1",
+    "maplibre-gl": "^5.24.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

@@ -1,0 +1,1134 @@
+/* ================================================================ the board: a road atlas on the table under a lamp
+   (mockups design/mockups/m0-board.jpg and m0-stop.jpg) */
+[hidden] {
+  display: none !important;
+}
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #1d140d;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+}
+.map,
+.map.maplibregl-map {
+  position: absolute;
+  background: var(--paper);
+}
+.bike {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+/* lamp light: warm on the page, the table falls into shadow at the edges */
+.table {
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 95% at 52% 46%, rgba(255, 200, 120, 0.06) 0%, rgba(30, 18, 8, 0) 48%, rgba(30, 18, 8, 0.42) 78%, rgba(14, 9, 4, 0.82) 100%);
+}
+
+/* ---------------------------------------------------------------- stop pins on the atlas */
+.mk {
+  display: flex;
+  gap: 4px;
+  z-index: 4;
+}
+.mk-n {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--enamel);
+  color: var(--red-deep);
+  border: 2.5px solid var(--red);
+  font: 700 15px/1 var(--sign);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.28);
+  transition: scale 0.2s var(--ease-out), background 0.2s;
+}
+.mk-n.is-done {
+  background: var(--red);
+  color: #fff;
+}
+.mk-n.is-here {
+  outline: 3px solid rgba(200, 32, 30, 0.35);
+  outline-offset: 3px;
+}
+.is-stop .mk-n.is-next:not(:disabled) {
+  animation: mk-pulse 1.6s ease-in-out infinite;
+}
+.mk-n:not(:disabled):hover {
+  scale: 1.14;
+}
+.mk-n:disabled {
+  cursor: default;
+}
+.mk-name {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 3px 6px;
+  white-space: nowrap;
+  background: rgba(236, 225, 196, 0.9);
+  color: var(--ink);
+  font: 700 12px/1 var(--sign);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+@keyframes mk-pulse {
+  50% {
+    box-shadow: 0 0 0 9px rgba(200, 32, 30, 0.2), 0 6px 14px rgba(0, 0, 0, 0.28);
+  }
+}
+
+/* ---------------------------------------------------------------- the fingerpost at the current stop
+   A cast-iron pre-Worboys post (an image generated with Tripo AI, its pole shortened), banded black and white.
+   Its two arms are stretched slices of the same picture, long enough for any name, and they are buttons:
+   the right arm rides on, the left arm goes back. */
+.post {
+  position: relative;
+  width: 242px;
+  height: 171px;
+  background: url('../img/post.webp') center bottom / contain no-repeat;
+  filter: drop-shadow(10px 6px 4px rgba(40, 25, 10, 0.35));
+  pointer-events: none;
+  z-index: 5;
+  /* MapLibre writes an inline opacity on markers, so the post hides with visibility */
+  visibility: hidden;
+  transform-origin: 50% 100%;
+  scale: 1 0.2;
+  opacity: 0;
+  transition: visibility 0s 0.35s, scale 0.35s ease-in, opacity 0.3s;
+}
+.is-stop:not(.is-room) .post.is-up {
+  visibility: visible;
+  scale: 1 1;
+  opacity: 1;
+  transition: visibility 0s, scale 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+}
+.post-arm {
+  position: absolute;
+  top: 59px;
+  height: 22px;
+  min-width: 111px;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  color: #121212;
+  font: 700 12px/1 var(--sign);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: auto;
+  border-style: solid;
+  transition: rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s;
+}
+.post-arm--back {
+  right: calc(100% - 113px);
+  justify-content: flex-end;
+  padding: 0 14px 0 6px;
+  border-width: 0 15px 0 11px;
+  border-image: url('../img/arm-l.webp') 0 30 0 22 fill / 0 15px 0 11px stretch;
+  transform-origin: 100% 50%;
+}
+.post-arm--to {
+  left: 129px;
+  padding: 0 6px 0 14px;
+  border-width: 0 11px 0 15px;
+  border-image: url('../img/arm-r.webp') 0 22 0 30 fill / 0 11px 0 15px stretch;
+  transform-origin: 0 50%;
+}
+.post-arm b {
+  font-weight: 700;
+  color: var(--red-deep);
+}
+button.post-arm {
+  cursor: pointer;
+  background: none;
+}
+@media (hover: hover) {
+  button.post-arm--to:hover {
+    rotate: -4deg;
+  }
+  button.post-arm--back:hover {
+    rotate: 4deg;
+  }
+  button.post-arm:hover {
+    filter: brightness(1.04) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+  }
+}
+button.post-arm:active {
+  rotate: 0deg;
+}
+button.post-arm:focus-visible {
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- top bar */
+.top {
+  position: absolute;
+  z-index: 8;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: clamp(14px, 2.2vh, 26px) clamp(16px, 2.2vw, 34px);
+  pointer-events: none;
+}
+.top > * {
+  pointer-events: auto;
+}
+.top-title {
+  margin: 0 auto 0 0;
+  font: 400 clamp(1.8rem, 2.6vw, 2.6rem) / 1 var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-shadow: 0 0 6px var(--paper), 0 0 2px var(--paper);
+}
+.dots {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dots li {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: rgba(236, 225, 196, 0.8);
+}
+.dots li.is-done {
+  background: var(--red);
+  border-color: var(--red);
+}
+.dots li.is-here {
+  box-shadow: 0 0 0 3px rgba(200, 32, 30, 0.3);
+}
+.is-intro .top-title,
+.is-intro .dots,
+.is-intro .tools .volume {
+  visibility: hidden;
+}
+.tools {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.tool {
+  height: 40px;
+  min-width: 40px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--enamel);
+  font: 600 0.8rem/1 var(--sign);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-radius: 999px;
+  background: var(--ink);
+}
+.volume .tool {
+  padding: 0;
+}
+.tool svg {
+  width: 20px;
+}
+.tool:hover {
+  color: var(--sodium);
+}
+.tool[aria-pressed='true'] .ico-off,
+.tool[aria-pressed='false'] .ico-on {
+  display: none;
+}
+.credit-line {
+  position: absolute;
+  right: clamp(14px, 1.8vw, 30px);
+  bottom: 6px;
+  z-index: 8;
+  margin: 0;
+  font: 0.7rem/1.2 var(--type);
+  opacity: 0.75;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- at a stop: the museum card */
+.card {
+  position: absolute;
+  z-index: 6;
+  top: clamp(72px, 9.5vh, 96px);
+  right: clamp(16px, 2.4vw, 40px);
+  width: min(420px, 34vw);
+  max-height: calc(100% - clamp(72px, 9.5vh, 96px) - clamp(16px, 3vh, 32px));
+  display: flex;
+  flex-direction: column;
+  background: #f4ecd8;
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s, visibility 0.35s;
+}
+.is-stop .card {
+  opacity: 1;
+  visibility: visible;
+}
+.card-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.4rem 1.5rem 1rem;
+}
+/* the way on stays in reach, however long the caption */
+.card-foot {
+  flex: none;
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.9rem 1.5rem 1.1rem;
+  box-shadow: 0 -1px 0 rgba(22, 23, 28, 0.15);
+}
+.card-kicker {
+  margin: 0;
+  font: 700 0.78rem/1.3 var(--sign);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.card-place {
+  margin: 0;
+  font: 400 clamp(2.6rem, 3.6vw, 3.4rem) / 0.9 var(--display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.card-area {
+  margin: 0;
+  font: 0.82rem/1.4 var(--type);
+  opacity: 0.8;
+}
+.card-why {
+  margin: 0;
+  font: 1rem/1.5 var(--serif);
+}
+.card-photo {
+  margin: 0.2rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.card-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #1a1712;
+}
+.card-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.12) contrast(1.03);
+}
+.card-now {
+  position: absolute;
+  inset: 0;
+}
+.card-now iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.now-link {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 5px 8px;
+  background: var(--ink);
+  color: var(--enamel);
+  font: 700 0.72rem/1 var(--sign);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2px solid var(--ink);
+}
+.seg button {
+  padding: 0.55rem;
+  font: 700 0.8rem/1 var(--sign);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--enamel);
+}
+.card-cap {
+  display: grid;
+  gap: 0.3rem;
+  font: 0.9rem/1.45 var(--serif);
+}
+.card-medium {
+  font: 700 0.72rem/1.3 var(--sign);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-deep);
+}
+.card-credit {
+  font: 0.72rem/1.4 var(--type);
+  opacity: 0.7;
+}
+.card-enter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  background: var(--red);
+  color: #fff;
+  font: 700 1rem/1.15 var(--sign);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: left;
+  box-shadow: 0 3px 0 var(--red-deep);
+  transition: background 0.15s;
+}
+.card-enter:hover {
+  background: #b01a17;
+}
+.card-enter:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--red-deep);
+}
+.card-enter kbd {
+  flex: none;
+  min-width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  background: none;
+  color: #fff;
+  font: 700 0.9rem/1 var(--type);
+}
+.card-road {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+}
+.card-next,
+.card-back {
+  text-align: left;
+  font: 1rem/1.35 var(--serif);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.card-back {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.card-next:hover,
+.card-back:hover {
+  color: var(--red);
+}
+.card-road kbd,
+.plate-skip kbd {
+  margin: 0 0.3rem;
+  padding: 1px 4px;
+  border: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font: 700 0.72rem/1 var(--type);
+}
+
+/* ---------------------------------------------------------------- riding a leg: the enamel throttle plate */
+.ride-hud {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+.is-riding .ride-hud {
+  opacity: 1;
+  visibility: visible;
+}
+.plate-wrap {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: clamp(16px, 3.4vh, 36px);
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+}
+.is-riding .plate-wrap {
+  animation: plate-in 0.7s var(--ease-out) both;
+}
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    translate: -50% 24px;
+  }
+}
+/* an enamel plate: cream face, black keyline, four screws */
+.plate-ride {
+  position: relative;
+  width: min(540px, 92vw);
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.95rem 1.4rem 1.05rem;
+  border-radius: 7px;
+  background:
+    radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, 0.55), transparent 55%),
+    linear-gradient(180deg, #f7f2e6, #e6dcc2);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px #1d1d1f, inset 0 0 0 5px #f4eee0, inset 0 0 0 6px rgba(0, 0, 0, 0.28), 0 3px 0 #8f8572, 0 22px 44px rgba(0, 0, 0, 0.42);
+}
+.plate-ride::before,
+.plate-ride::after {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 4.5px 4.5px, #e8e8e8 0 1.4px, #6b6b6b 2.6px, transparent 4.5px) left top / 9px 9px no-repeat,
+    radial-gradient(circle at 4.5px 4.5px, #e8e8e8 0 1.4px, #6b6b6b 2.6px, transparent 4.5px) right top / 9px 9px no-repeat;
+}
+.plate-ride::after {
+  rotate: 180deg;
+}
+.plate-leg {
+  margin: 0;
+  text-align: center;
+  font: 400 clamp(1.4rem, 2.4vw, 1.9rem) / 1 var(--display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+/* the leg as a strip of road: a dashed centre line under the red of the distance covered */
+.plate-bar {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, rgba(243, 237, 220, 0.8) 0 10px, transparent 10px 22px) center / 100% 2px no-repeat,
+    #2b2b2e;
+}
+.plate-bar span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--red-deep), var(--red));
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.plate-bar span::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: linear-gradient(90deg, transparent, rgba(255, 220, 160, 0.7));
+}
+.plate-read {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font: 400 0.95rem/1 var(--serif);
+}
+.plate-speedo b {
+  display: inline-block;
+  min-width: 2.2ch;
+  text-align: right;
+  font: 400 1.6rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+/* a primary route number as the Worboys signs gave it: yellow on green */
+.plate-road {
+  padding: 0.25rem 0.55rem 0.2rem;
+  border-radius: 3px;
+  background: #1f5a3a;
+  color: #f2c230;
+  box-shadow: inset 0 0 0 1.5px #f3eddc;
+  font: 700 0.95rem/1 var(--sign);
+  letter-spacing: 0.04em;
+}
+.plate-btns {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 0.6rem;
+}
+.plate-hold,
+.plate-go {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  font: 700 1.02rem/1 var(--sign);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: translate 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out), background-color 0.2s, color 0.2s;
+}
+.plate-hold {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink), 0 3px 0 rgba(22, 23, 28, 0.35);
+}
+.plate-hold-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px currentColor;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.plate-go {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--red-deep), 0 10px 18px -8px rgba(142, 21, 18, 0.7);
+}
+.plate-arrow {
+  display: inline-block;
+  transition: translate 0.3s var(--ease-out);
+}
+@media (hover: hover) {
+  .plate-hold:hover,
+  .plate-go:hover {
+    translate: 0 -2px;
+  }
+  .plate-hold:hover {
+    box-shadow: inset 0 0 0 2px var(--ink), 0 5px 0 rgba(22, 23, 28, 0.35);
+  }
+  .plate-go:hover {
+    box-shadow: 0 5px 0 var(--red-deep), 0 14px 22px -8px rgba(142, 21, 18, 0.75);
+  }
+  .plate-go:hover .plate-arrow {
+    translate: 4px 0;
+  }
+}
+.plate-hold:active,
+.plate-hold.is-held,
+.plate-go:active,
+.plate-go.is-held {
+  translate: 0 3px;
+}
+.plate-hold.is-held {
+  background: var(--ink);
+  color: var(--enamel);
+  box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 rgba(22, 23, 28, 0.35);
+}
+.plate-hold.is-held .plate-hold-dot {
+  background: #ff5a3c;
+  box-shadow: 0 0 10px 2px rgba(255, 90, 60, 0.75);
+}
+.plate-go.is-held {
+  background: var(--red-deep);
+  box-shadow: 0 0 0 var(--red-deep);
+}
+.plate-go.is-held .plate-arrow {
+  animation: plate-arrow 0.6s ease-in-out infinite;
+}
+@keyframes plate-arrow {
+  50% {
+    translate: 5px 0;
+  }
+}
+.plate-under {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* the radio: a bakelite set with a lit dial */
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: min(420px, 92vw);
+  padding: 0.35rem 0.8rem 0.35rem 0.4rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3a2a20, #22170f);
+  color: var(--enamel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 18px rgba(0, 0, 0, 0.35);
+  text-align: left;
+  transition: translate 0.2s var(--ease-out), box-shadow 0.2s;
+}
+.radio-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #ffd58a, #e19a2c 60%, #8a5212);
+  color: #3a2208;
+  font: 700 0.72rem/1 var(--sign);
+  box-shadow: 0 0 14px rgba(255, 170, 60, 0.45), inset 0 0 0 2px rgba(58, 34, 8, 0.5);
+}
+.radio-dial i {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 2px;
+  height: 9px;
+  margin-left: -1px;
+  background: var(--red-deep);
+  transform-origin: 1px 15px;
+  rotate: -40deg;
+  transition: rotate 0.6s var(--ease-out);
+}
+.radio:hover .radio-dial i {
+  rotate: 40deg;
+}
+.radio-text {
+  display: grid;
+  min-width: 0;
+}
+.radio-kicker {
+  font: 700 0.62rem/1.2 var(--sign);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e9b765;
+}
+.radio-now {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: italic 0.85rem/1.3 var(--serif);
+}
+.radio-next {
+  flex: none;
+  padding-left: 0.6rem;
+  border-left: 1px solid rgba(243, 237, 220, 0.2);
+  font: 700 0.7rem/1 var(--sign);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.radio:hover {
+  translate: 0 -2px;
+}
+.radio:hover .radio-next {
+  opacity: 1;
+}
+.is-muted .radio {
+  display: none;
+}
+.plate-skip {
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(22, 23, 28, 0.78);
+  color: var(--enamel);
+  font: 0.85rem/1 var(--serif);
+  transition: background-color 0.2s, color 0.2s;
+}
+.plate-skip:hover {
+  background: var(--ink);
+  color: #ffd58a;
+}
+.note {
+  position: absolute;
+  z-index: 6;
+  top: clamp(72px, 9.5vh, 96px);
+  left: clamp(16px, 2.4vw, 40px);
+  width: min(340px, 80vw);
+  padding: 1rem 1.1rem;
+  background: #f4ecd8;
+  color: var(--ink);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  rotate: -1deg;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+.note.is-on {
+  opacity: 1;
+  visibility: visible;
+}
+.note-kicker {
+  margin: 0 0 0.3rem;
+  font: 700 0.72rem/1 var(--sign);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.note-title {
+  margin: 0 0 0.3rem;
+  font: 400 1.6rem/1 var(--display);
+  text-transform: uppercase;
+}
+.note-text {
+  margin: 0;
+  font: 0.95rem/1.45 var(--serif);
+}
+.ton {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  top: 22%;
+  translate: -50% 0;
+  margin: 0;
+  text-align: center;
+  font: 400 clamp(4rem, 9vw, 8rem) / 0.85 var(--display);
+  text-transform: uppercase;
+  color: var(--red);
+  text-shadow: 0 2px 0 #fff, 0 10px 30px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  scale: 0.8;
+  transition: opacity 0.4s, scale 0.6s var(--ease-out);
+  pointer-events: none;
+}
+.ton span {
+  display: block;
+  font-size: 0.4em;
+  color: var(--ink);
+}
+.is-ton .ton {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ================================================================ intro: a cream catalogue page on the left, the
+   rider idling on the night road on the right (mockup design/mockups/m0-home.jpg) */
+.intro {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  width: clamp(360px, 33vw, 540px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 clamp(24px, 3.2vw, 52px);
+  background:
+    radial-gradient(120% 80% at 20% 10%, rgba(255, 255, 255, 0.35), transparent 60%),
+    #e9e1ce;
+  color: #16171c;
+  box-shadow: 1px 0 0 rgba(22, 23, 28, 0.25), 24px 0 60px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.9s, translate 0.9s var(--ease-out);
+}
+.intro.is-leaving {
+  opacity: 0;
+  translate: -30px 0;
+}
+.intro.is-leaving > * {
+  pointer-events: none;
+}
+.intro-inner {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1s 0.2s, transform 1.2s 0.2s var(--ease-out);
+}
+.is-loaded .intro-inner {
+  opacity: 1;
+  transform: none;
+}
+.intro-kicker {
+  margin: 0;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(22, 23, 28, 0.35);
+  font: 400 0.95rem/1.3 var(--type);
+}
+.intro-title {
+  margin: 1.4rem 0 0;
+  font: 400 clamp(4.6rem, 8.4vw, 9rem) / 0.84 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  color: var(--red);
+}
+.intro-title span {
+  display: block;
+  font-size: 0.8em;
+  color: #16171c;
+}
+.intro-lede {
+  margin: 1.5rem 0 0;
+  font: 1.08rem/1.55 var(--serif);
+}
+.intro-actions {
+  margin-top: 1.8rem;
+  display: grid;
+  gap: 1rem;
+}
+.kick {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  width: 100%;
+  padding: 0.95rem 1.3rem;
+  background: var(--red);
+  color: #f6efe0;
+  box-shadow: 0 4px 0 #6d0f0c;
+  text-align: left;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+.kick::after {
+  content: '→';
+  grid-row: 1 / 3;
+  grid-column: 2;
+  font: 400 2rem/1 var(--serif);
+  transition: translate 0.2s var(--ease-out);
+}
+.kick-label {
+  font: 400 2.2rem/1 var(--display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.kick small {
+  font: 400 0.8rem/1.4 var(--type);
+  opacity: 0.85;
+}
+.kick:hover {
+  background: #b01a17;
+}
+.kick:hover::after {
+  translate: 6px 0;
+}
+.kick:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #6d0f0c;
+}
+.quiet {
+  justify-self: start;
+  font: 400 0.95rem/1 var(--type);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  color: #16171c;
+}
+.quiet:hover {
+  color: var(--red);
+}
+.intro-how {
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(22, 23, 28, 0.35);
+  font: 400 0.8rem/2.2 var(--type);
+  text-transform: uppercase;
+}
+.intro-how kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.8em;
+  margin-right: 0.25em;
+  border: 1.5px solid #16171c;
+  border-radius: 3px;
+  background: #f4eee0;
+  color: #16171c;
+  font: 700 0.85rem/1.6 var(--type);
+  box-shadow: 0 2px 0 #16171c;
+}
+.intro-foot {
+  position: absolute;
+  left: clamp(24px, 3.2vw, 52px);
+  right: clamp(24px, 3.2vw, 52px);
+  bottom: 1.1rem;
+  margin: 0;
+  font: 0.72rem/1.5 var(--type);
+  opacity: 0.75;
+}
+
+/* ================================================================ small screens and touch */
+@media (max-width: 860px) {
+  .top {
+    gap: 0.6rem;
+    padding: 10px 12px;
+  }
+  .top-title {
+    font-size: 1.5rem;
+  }
+  .dots {
+    gap: 5px;
+  }
+  .dots li {
+    width: 10px;
+    height: 10px;
+  }
+  .mk-name {
+    display: none;
+  }
+  .card {
+    inset: auto 0 0 0;
+    width: auto;
+    max-height: 56vh;
+    border-radius: 10px 10px 0 0;
+  }
+  .card-body,
+  .card-foot {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+  .card-place {
+    font-size: 2.4rem;
+  }
+  .card-frame {
+    aspect-ratio: 16 / 9;
+  }
+  .note {
+    top: 60px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+  .plate-wrap {
+    bottom: 30px;
+  }
+  .top-title {
+    white-space: nowrap;
+    font-size: 1.25rem;
+  }
+  .credit-line {
+    left: 12px;
+    right: 12px;
+    bottom: 4px;
+    font-size: 0.6rem;
+    text-align: right;
+  }
+  .intro {
+    inset: auto 0 0 0;
+    width: auto;
+    max-height: 78vh;
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding: 1.4rem 1.2rem 3.4rem;
+  }
+  .intro-foot {
+    position: static;
+    margin-top: 1.4rem;
+  }
+  .intro-title {
+    font-size: 4.6rem;
+  }
+  .intro-lede {
+    font-size: 1rem;
+  }
+  .intro-how {
+    display: none;
+  }
+}
+/* Courier has no arrows: key caps that show one use the sign face */
+.card-road kbd,
+.plate-skip kbd,
+.intro-how kbd {
+  font-family: var(--sign);
+}
+.card-body {
+  scrollbar-color: rgba(22, 23, 28, 0.3) transparent;
+}
+
+/* ---------------------------------------------------------------- motion and hover pass: every control answers the pointer */
+.card-enter {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.15s, translate 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+/* a glint runs across the enamel when the pointer arrives */
+.card-enter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  translate: -110% 0;
+  pointer-events: none;
+}
+.card-enter kbd {
+  transition: background-color 0.2s, color 0.2s, scale 0.25s var(--ease-out);
+}
+.card-next,
+.card-back {
+  text-decoration-thickness: 1px;
+  transition: color 0.2s, text-decoration-color 0.2s, text-underline-offset 0.25s var(--ease-out);
+}
+.card-next kbd,
+.card-back kbd {
+  transition: translate 0.25s var(--ease-out);
+}
+.seg button {
+  transition: background-color 0.2s, color 0.2s;
+}
+.card-frame img {
+  transition: scale 1.2s var(--ease-out), filter 0.6s;
+}
+.dots li {
+  transition: scale 0.25s var(--ease-out), background-color 0.3s;
+}
+.mk-name {
+  transition: translate 0.25s var(--ease-out), color 0.2s;
+}
+@media (hover: hover) {
+  .card-enter:hover {
+    translate: 0 -2px;
+    box-shadow: 0 5px 0 var(--red-deep), 0 14px 24px -12px rgba(142, 21, 18, 0.7);
+  }
+  .card-enter:hover::after {
+    translate: 110% 0;
+    transition: translate 0.7s var(--ease-out);
+  }
+  .card-enter:hover kbd {
+    background: #fff;
+    color: var(--red);
+    scale: 1.06;
+  }
+  .card-next:hover,
+  .card-back:hover {
+    text-underline-offset: 6px;
+    text-decoration-color: var(--red);
+  }
+  .card-next:hover kbd {
+    translate: 4px 0;
+  }
+  .card-back:hover kbd {
+    translate: -4px 0;
+  }
+  .seg button[aria-pressed='false']:hover {
+    background: rgba(22, 23, 28, 0.08);
+  }
+  .card-frame:hover img {
+    scale: 1.04;
+  }
+  .dots li:hover {
+    scale: 1.25;
+  }
+  .mk:hover .mk-name {
+    translate: 0 2px;
+    color: var(--red-deep);
+  }
+  .mk-n:not(:disabled):hover {
+    scale: 1.18;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-enter::after {
+    display: none;
+  }
+}

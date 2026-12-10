@@ -1,0 +1,48 @@
+{
+  "master": 0.5,
+  "bus": {
+    "engine": 0.01,
+    "wind": 0.01,
+    "radio": 0.02,
+    "lounge": 0.04,
+    "ui": 0.2,
+    "voice": 0.2,
+    "fx": 0.01
+  },
+  "video": 5,
+  "ui": {
+    "hover": {
+      "file": "audio/ui/rollover2.mp3",
+      "gain": 0.35
+    },
+    "press": {
+      "file": "audio/ui/metalClick.mp3",
+      "gain": 0.55
+    },
+    "paper": {
+      "file": "audio/ui/bookFlip1.mp3",
+      "gain": 0.6
+    },
+    "pin": {
+      "file": "audio/ui/drop_002.mp3",
+      "gain": 0.45
+    },
+    "open": {
+      "file": "audio/ui/doorOpen_2.mp3",
+      "gain": 0.7
+    },
+    "close": {
+      "file": "audio/ui/doorClose_4.mp3",
+      "gain": 0.6
+    },
+    "arrive": {
+      "file": "audio/ui/confirmation_001.mp3",
+      "gain": 0.5
+    }
+  },
+  "voice": {
+    "witness": "ryan",
+    "interviewer": "lewis",
+    "tape": true
+  }
+}

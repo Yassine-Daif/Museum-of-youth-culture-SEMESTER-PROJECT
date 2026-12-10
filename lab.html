@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Labo son · The Ton-Ups</title>
+  </head>
+  <body class="lab">
+    <header class="lab-top">
+      <div>
+        <p class="lab-kicker">The Ton-Ups · outil de développement</p>
+        <h1>Labo son</h1>
+      </div>
+      <button class="lab-on" type="button" data-on aria-pressed="false">Activer le son</button>
+      <label class="lab-master">
+        <span>Volume général <b data-master-v></b></span>
+        <input type="range" min="0" max="1" step="0.01" data-master />
+      </label>
+      <div class="lab-meter" aria-label="Niveau de sortie">
+        <span class="lab-meter-bar"><i data-meter></i></span>
+        <b data-meter-v>— dB</b>
+      </div>
+      <div class="lab-save">
+        <button type="button" class="lab-btn lab-btn--main" data-save>Enregistrer les réglages</button>
+        <button type="button" class="lab-btn" data-reset>Annuler les changements</button>
+        <p class="lab-status" data-status aria-live="polite"></p>
+      </div>
+    </header>
+
+    <main class="lab-main">
+      <section class="lab-card">
+        <h2>1. Tous les sons du site</h2>
+        <p class="lab-help">Chaque son que le visiteur peut entendre, à écouter un par un, au niveau réglé ci-dessous. Un seul joue à la fois.</p>
+        <div class="lab-lib" data-library></div>
+      </section>
+
+      <section class="lab-card">
+        <h2>2. Niveaux</h2>
+        <p class="lab-help">Chaque famille de sons a son curseur. Lance un test, règle à l’oreille, puis enregistre.</p>
+        <div class="lab-rows" data-buses></div>
+      </section>
+
+      <section class="lab-card">
+        <h2>3. Moteur et vent</h2>
+        <p class="lab-help">Simule un trajet : démarre le moteur, monte le régime et la vitesse. Le vent monte avec la vitesse.</p>
+        <div class="lab-engine">
+          <button type="button" class="lab-btn lab-btn--main" data-engine aria-pressed="false">Démarrer le moteur</button>
+          <label><span>Régime <b data-rpm-v></b></span><input type="range" min="800" max="7000" step="50" value="1500" data-rpm /></label>
+          <label><span>Vitesse <b data-mph-v></b></span><input type="range" min="0" max="110" step="1" value="0" data-mph /></label>
+          <label class="lab-check"><input type="checkbox" data-throttle /> Gaz ouverts</label>
+        </div>
+      </section>
+
+      <section class="lab-card">
+        <h2>4. Sons des boutons et interactions</h2>
+        <p class="lab-help">Sons enregistrés, banques Kenney (CC0, libres de droits). Écoute chaque son avec ▶, choisis-en un par interaction, règle son niveau.</p>
+        <div class="lab-ui" data-ui></div>
+      </section>
+
+      <section class="lab-card">
+        <h2>5. Voix (salle 6, la bande)</h2>
+        <p class="lab-help">Le témoin dit la phrase de Dick Bennett, l’intervieweur lit le résumé. Écoute chaque voix, choisis-en une pour chaque rôle.</p>
+        <label class="lab-check lab-tape"><input type="checkbox" data-tape /> Filtre magnétophone (son de bande des années 60)</label>
+        <div class="lab-voices">
+          <div>
+            <h3>Le témoin</h3>
+            <div class="lab-list" data-voices="witness"></div>
+          </div>
+          <div>
+            <h3>L’intervieweur</h3>
+            <div class="lab-list" data-voices="interviewer"></div>
+          </div>
+        </div>
+        <button type="button" class="lab-btn" data-tape-play>Écouter la bande complète</button>
+      </section>
+
+      <section class="lab-card">
+        <h2>6. Vidéos YouTube (juke-box, télé, actualités)</h2>
+        <p class="lab-help">Le son YouTube ne passe pas par le mixage du site. Ce curseur fixe son niveau quand le volume général est à 100 %.</p>
+        <label class="lab-video"><span>Niveau YouTube <b data-video-v></b></span><input type="range" min="0" max="100" step="1" data-video /></label>
+        <p class="lab-now" data-tube-now>Rock Around the Clock (juke-box)</p>
+        <div class="lab-tube" data-tube id="tube"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/lab.js"></script>
+  </body>
+</html>

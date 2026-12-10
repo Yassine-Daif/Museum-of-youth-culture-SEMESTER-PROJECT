@@ -1,0 +1,327 @@
+/* Room 2 follows its mockup: the museum's cream page, the machine on a dark café plate */
+.room--jukebox {
+  --room-bg: #e9e1ce;
+  --room-ink: #16171c;
+  --room-bar: rgba(233, 225, 206, 0.92);
+  --room-rule: rgba(22, 23, 28, 0.16);
+  --room-btn: rgba(22, 23, 28, 0.08);
+  --room-btn-hover: rgba(22, 23, 28, 0.16);
+  --room-accent: var(--red);
+  --room-on-accent: #fff;
+}
+.jb {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 29vw, 440px);
+  gap: clamp(18px, 2.2vw, 36px);
+  padding: clamp(16px, 2.4vh, 30px) clamp(16px, 2.4vw, 40px) clamp(22px, 3.2vh, 40px);
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, 0.35), transparent 60%),
+    #e9e1ce;
+}
+.jb-view {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(22, 23, 28, 0.35),
+    0 26px 50px -18px rgba(30, 20, 10, 0.55);
+  /* the café corner behind the machine: a warm wall, a dark floor */
+  background:
+    radial-gradient(42% 55% at 50% 38%, rgba(255, 150, 80, 0.22), transparent 70%),
+    linear-gradient(180deg, #1c120c 0%, #120c09 62%, #0b0706 63%, #0e0907 100%);
+}
+.jb-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.jb-select {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(14px, 3vh, 30px);
+  translate: -50% 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: min(92%, 760px);
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(#f4f5f7, #a9adb3 48%, #e6e8eb 52%, #8a8e94);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 #fff;
+}
+.jb-strip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: stretch;
+  min-width: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #1b1512;
+  color: var(--ink);
+  box-shadow: 0 3px 0 #4c4743;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.jb-strip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #4c4743;
+}
+.jb-strip:active,
+.jb-strip.is-on {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #4c4743;
+}
+.jb-code {
+  display: grid;
+  place-items: center;
+  padding: 0 0.6rem;
+  background: #c8201e;
+  color: #fff;
+  font: 400 1.4rem/1 var(--display);
+}
+.jb-strip.is-on .jb-code {
+  background: #ffb13b;
+  color: #1b1512;
+}
+.jb-strip-paper {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.5rem 0.6rem;
+  min-width: 0;
+  text-align: center;
+  background:
+    linear-gradient(#c8201e, #c8201e) 50% 50% / 70% 1.5px no-repeat,
+    #f6f0de;
+}
+.jb-song {
+  font: 700 0.8rem/1.1 var(--type);
+  text-transform: uppercase;
+}
+.jb-artist {
+  font: 400 0.75rem/1.1 var(--type);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jb-coin {
+  position: absolute;
+  left: 50%;
+  top: clamp(12px, 3vh, 26px);
+  translate: -50% 0;
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  font: 700 0.8rem/1 var(--sign);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ffd79a;
+}
+.jb-side {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 1.3rem;
+  padding: 0 0.2rem 1rem 0;
+  color: var(--ink);
+}
+.jb-label {
+  margin: 0 0 0.6rem;
+  font: 700 0.75rem/1.3 var(--sign);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.jb-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgba(22, 23, 28, 0.35),
+    0 18px 34px -16px rgba(30, 20, 10, 0.55);
+}
+.jb-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.jb-video-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  font: italic 400 0.95rem/1.4 var(--serif);
+  color: #e8dcc0;
+  opacity: 0.7;
+}
+.jb-note {
+  margin: 0.7rem 0 0;
+  font: 400 0.92rem/1.45 var(--serif);
+  opacity: 0.9;
+}
+.jb-note:empty {
+  display: none;
+}
+.jb-race {
+  padding: 1rem 1.1rem 1.1rem;
+  background: #f6f0de;
+  color: var(--ink);
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgba(22, 23, 28, 0.12),
+    0 14px 28px -14px rgba(30, 20, 10, 0.45);
+}
+.jb-race .jb-label {
+  color: #8e1512;
+}
+.jb-race-q {
+  margin: 0 0 0.9rem;
+  font: 400 0.95rem/1.45 var(--serif);
+}
+.jb-need {
+  color: #c8201e;
+}
+.jb-race-ctrl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.8rem;
+  align-items: end;
+}
+.jb-speed {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem 0.6rem;
+  font: 700 0.78rem/1 var(--sign);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.jb-speed b {
+  font: 400 1.4rem/1 var(--display);
+  letter-spacing: 0.02em;
+}
+.jb-speed input {
+  grid-column: 1 / -1;
+  accent-color: #c8201e;
+}
+.jb-go {
+  padding: 0.7rem 1.1rem;
+  background: #c8201e;
+  color: #fff;
+  font: 400 1.4rem/1 var(--display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 0 #8e1512;
+}
+.jb-go:disabled,
+.jb-speed input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.jb-bars {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.jb-bar {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  align-items: center;
+  font: 700 0.75rem/1 var(--sign);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.jb-bar i {
+  height: 12px;
+  background: #c8201e;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.jb-bar--song i {
+  background: #1b1512;
+}
+.jb-verdict {
+  margin: 0.8rem 0 0;
+  font: italic 400 0.95rem/1.4 var(--serif);
+}
+.jb-verdict:empty {
+  display: none;
+}
+@media (max-width: 900px) {
+  /* on a phone the four selections sit under the machine, not over it */
+  .jb {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    overflow-y: auto;
+  }
+  .jb-view {
+    height: 46vh;
+    overflow: visible;
+    margin-bottom: 150px;
+  }
+  .jb-select {
+    top: calc(100% + 10px);
+    bottom: auto;
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .jb-side {
+    overflow: visible;
+  }
+}
+.jb-side {
+  scrollbar-color: rgba(22, 23, 28, 0.28) transparent;
+}
+/* loading the full-detail machine, then a one-line hint on how to look at it */
+.jb-load,
+.jb-how {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  pointer-events: none;
+  transition: opacity 0.6s, translate 0.6s var(--ease-out);
+}
+.jb-load {
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  translate: -50% -50%;
+  color: #ffd79a;
+  font: 700 0.8rem/1.2 var(--sign);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.jb-load b {
+  font: 400 2.4rem/1 var(--display);
+  letter-spacing: 0.04em;
+}
+.jb-how {
+  bottom: clamp(130px, 18vh, 170px);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(12, 9, 7, 0.72);
+  color: var(--enamel);
+  font: italic 0.85rem/1.2 var(--serif);
+  white-space: nowrap;
+}
+.jb-load.is-gone,
+.jb-how.is-gone {
+  opacity: 0;
+}
+.jb-gl {
+  cursor: grab;
+  touch-action: none;
+}
+.jb-gl:active {
+  cursor: grabbing;
+}

@@ -1,0 +1,220 @@
+// The run: eight real places from the Ton-Ups story, in riding order.
+// NOW = Google Street View today. THEN = an archive image, read as a medium.
+// Leg notes appear at the roadside while riding (p = share of the leg already ridden).
+
+const MOYC = 'https://www.museumofyouthculture.com/wp-content/uploads';
+
+export const stops = [
+  {
+    id: 'ace',
+    plate: { street: 'North Circular Road', district: 'N.W.10' },
+    room: 0,
+    place: 'Ace Cafe',
+    area: 'Stonebridge, North London',
+    road: 'A406',
+    sv: { lat: 51.54128, lng: -0.27756, h: 250 },
+    why: 'Open all night on the North Circular Road. The starting line of every run.',
+    then: {
+      src: `${MOYC}/2019/11/59_Club_Archive-1536x1285.jpg`,
+      year: '1960s',
+      title: 'Bikers and rockers on their machines at the Ace Cafe',
+      credit: '59 Club Archive / Museum of Youth Culture',
+      medium: 'Documentary photograph',
+      look: 'The riders face the camera with their bikes, not the café. In their own archive, the machine is part of the portrait.',
+    },
+  },
+  {
+    id: 'busybee',
+    plate: { street: 'Watford By-Pass', district: 'A41 · Herts' },
+    room: 1,
+    place: 'Busy Bee',
+    area: 'Watford Bypass · the site is now the Hilton',
+    road: 'A41',
+    sv: { lat: 51.66403, lng: -0.36245, h: 45 },
+    why: 'A transport café on the Watford By-Pass. The far end of the record race.',
+    then: {
+      src: `${MOYC}/2025/05/59-Club_-FN0068-1536x1181.jpg`,
+      year: '1960s',
+      title: 'Biker youths at a snack bar, members of the 59 Club',
+      credit: '59 Club Archive / Museum of Youth Culture',
+      medium: 'Documentary photograph',
+      look: 'Cheap tea, a counter, a jukebox within reach: the snack bar was the riders’ living room.',
+      elsewhere: {
+        text: 'Not the Busy Bee itself. Terry Spencer photographed rockers there in 1964; that picture is rights-reserved and can be seen at the London Museum.',
+        href: 'https://www.londonmuseum.org.uk/collections/v/object-743546/rockers-at-the-busy-bee-transport-cafe-watford/',
+      },
+    },
+  },
+  {
+    id: 'lewis',
+    plate: { street: 'Great Portland Street', district: 'W.1' },
+    room: 2,
+    place: 'Lewis Leathers',
+    area: '124 Great Portland Street, West End',
+    road: 'A41 · A501',
+    sv: { lat: 51.51972, lng: -0.14254, h: 90 },
+    why: 'A London maker of motorcycle clothing. Its black leather jackets became part of the uniform.',
+    then: {
+      src: `${MOYC}/2025/05/59-Club_-FN0251-1536x1003.jpg`,
+      year: '1960s',
+      title: 'Biker wearing a pinned jacket, member of the 59 Club',
+      credit: '59 Club Archive / Museum of Youth Culture',
+      medium: 'Documentary photograph',
+      look: 'Bought plain, the jacket is finished by its owner: every badge records a club, a race, a trip.',
+    },
+  },
+  {
+    id: 'club59',
+    plate: { street: 'Eastway', district: 'E.9' },
+    room: 3,
+    place: 'The 59 Club',
+    area: 'St Mary of Eton church, Hackney Wick',
+    road: 'A106',
+    sv: { lat: 51.5454, lng: -0.03015, h: 330 },
+    why: 'A church youth club that opened its doors to ton-up boys in 1962.',
+    then: {
+      src: `${MOYC}/2025/05/59-Club_-FN0004-1536x1073.jpg`,
+      year: '1960s',
+      title: 'Group of bikers, members of the 59 Club',
+      credit: '59 Club Archive / Museum of Youth Culture',
+      medium: 'Documentary photograph',
+      look: 'A group portrait taken from inside the club: the riders as they wanted to be remembered.',
+    },
+  },
+  {
+    id: 'saltbox',
+    plate: { street: 'Saltbox Hill', district: 'Biggin Hill · Kent' },
+    room: 4,
+    place: 'Salt Box',
+    area: 'Top of Saltbox Hill, Biggin Hill, Kent',
+    road: 'A233',
+    sv: { lat: 51.32745, lng: 0.0229, h: 250 },
+    why: 'The southern café, at the top of a steep hill by Biggin Hill airfield.',
+    then: {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Triton_Norton-Triumph_motorcycle_with_polished_frame_and_tank.jpg/1280px-Triton_Norton-Triumph_motorcycle_with_polished_frame_and_tank.jpg',
+      year: '1960s',
+      title: 'Triton café racer: Triumph engine, Norton frame',
+      credit: 'Photo Mark Robinson, CC BY 2.0, via Wikimedia Commons',
+      medium: 'Surviving object',
+      look: 'No free photograph of the Salt Box survives online, but the machines do. This is the kind of bike that climbed Saltbox Hill.',
+    },
+  },
+  {
+    id: 'chelsea',
+    plate: { street: 'Chelsea Bridge', district: '' },
+    room: 5,
+    place: 'Chelsea Bridge',
+    area: 'The tea stall, south bank of the Thames',
+    road: 'A3216',
+    sv: { lat: 51.4842, lng: -0.14975, h: 340 },
+    why: 'A tea stall by the bridge: a meeting point in the middle of the city.',
+    then: {
+      src: `${MOYC}/2019/11/img036-1536x1060.jpg`,
+      year: '1960s',
+      title: 'Bikers and rockers with badges at the Isle of Man TT races',
+      credit: '59 Club Archive / Museum of Youth Culture',
+      medium: 'Snapshot from a members’ archive',
+      look: 'Not Chelsea: a trip to the TT races. Riders kept pictures of the journeys, the friends, the meeting points. That is what memory holds on to.',
+    },
+  },
+  {
+    id: 'clacton',
+    plate: { street: 'Marine Parade', district: 'Clacton-on-Sea' },
+    room: 6,
+    place: 'Clacton-on-Sea',
+    area: 'Essex seafront · Easter 1964',
+    road: 'A133',
+    sv: { lat: 51.787, lng: 1.1545, h: 150 },
+    why: 'A wet bank holiday that the newspapers turned into “mods versus rockers”.',
+    then: {
+      src: `${MOYC}/2021/05/Dick-Bennett-DB0002.jpg`,
+      year: '1960s',
+      title: 'Dick and members from the 59 Club on a ride out, Clacton, Essex',
+      credit: 'Dick Bennett / Museum of Youth Culture',
+      medium: 'Snapshot from a member’s collection',
+      look: 'The riders on their own trip to the coast, photographed by one of them. Keep this picture in mind: inside, the newspapers tell another story.',
+    },
+  },
+  {
+    id: 'ace-today',
+    plate: { street: 'North Circular Road', district: 'N.W.10' },
+    room: 7,
+    place: 'Ace Cafe',
+    area: 'Back where it started, today',
+    road: 'A406',
+    sv: { lat: 51.54128, lng: -0.27756, h: 200 },
+    why: 'Closed in 1969, reopened by its fans. The café racer never left.',
+    then: {
+      src: 'https://i.ytimg.com/vi/5xcLhy3YVlk/hqdefault.jpg',
+      year: '1964',
+      title: 'The Leather Boys, theatrical trailer',
+      credit: 'Dir. Sidney J. Furie, 1964. Trailer via YouTube',
+      medium: 'Cinema',
+      look: 'A feature film shot partly here. Cinema fixed the rockers’ image for the next sixty years.',
+    },
+  },
+];
+
+// Roadside notes, keyed by leg index (leg i goes from stop i to stop i + 1).
+export const legNotes = [
+  {
+    cruise: 56,
+    peak: 104,
+    ton: 0.68,
+    notes: [
+      [0.1, 'Record-racing', 'Drop a coin in the Ace jukebox, ride to a set point and back before the record ends.'],
+      [0.45, 'Up the Watford Bypass', 'Massed races from the Ace up to the Busy Bee on the Watford By-Pass were a favourite.'],
+      [0.68, 'The ton', 'The goal was 100 mph. “Doing the ton” gave the Ton-Up Boys their name.'],
+    ],
+  },
+  {
+    cruise: 40,
+    peak: 72,
+    notes: [
+      [0.15, 'Back into town', 'Down the A41 to the West End, where the uniform was sold.'],
+      [0.6, 'Lewis Leathers', 'A London maker of motorcycle clothing, founded in 1892 as D. Lewis. Its black leather jackets were bought by riders all over the country.'],
+    ],
+  },
+  {
+    cruise: 34,
+    peak: 48,
+    notes: [
+      [0.2, 'East to Hackney Wick', 'The 59 Club opened in 1959 as a youth club of the church of St Mary of Eton.'],
+      [0.62, 'Father Bill', 'In 1962 the Reverend Bill Shergold invited the ton-up boys in. The vicar rode a motorbike too.'],
+    ],
+  },
+  {
+    cruise: 50,
+    peak: 78,
+    notes: [
+      [0.15, 'Under the river', 'Through the Blackwall Tunnel and out into Kent.'],
+      [0.6, 'The Salt Box', 'A café at the top of Saltbox Hill, by Biggin Hill airfield: one of the southern meeting points of the scene.'],
+    ],
+  },
+  {
+    cruise: 44,
+    peak: 62,
+    notes: [
+      [0.25, 'A ring of cafés', 'The Ace to the north-west, the Busy Bee to the north, the Salt Box to the south: riders knew them all.'],
+      [0.68, 'Back to the river', 'Some nights the meeting point was not a café but a tea stall by Chelsea Bridge.'],
+    ],
+  },
+  {
+    cruise: 58,
+    peak: 86,
+    notes: [
+      [0.12, 'Easter 1964', 'A bank holiday weekend. Young Londoners head for Clacton-on-Sea; the weather is cold and wet.'],
+      [0.52, 'Bored, not at war', 'There is little to do. Scuffles break out, windows are smashed, the police make arrests.'],
+      [0.84, 'Next morning', 'The papers report an invasion. Sociologist Stanley Cohen later called it a moral panic.'],
+    ],
+  },
+  {
+    cruise: 60,
+    peak: 101,
+    ton: 0.45,
+    notes: [
+      [0.25, 'The end of the road', 'By the late 1960s the scene changed: longer hair, heavier rock, choppers.'],
+      [0.72, 'Last orders, then a return', 'The Ace closed in 1969. Fans held a reunion in 1994; the café reopened in part in 1997 and fully in 2001.'],
+    ],
+  },
+];

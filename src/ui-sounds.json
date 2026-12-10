@@ -1,0 +1,241 @@
+{
+  "hover": [
+    {
+      "file": "audio/ui/rollover1.mp3",
+      "label": "Effleurement doux",
+      "source": "Kenney, Ui Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/rollover2.mp3",
+      "label": "Effleurement sec",
+      "source": "Kenney, Ui Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/rollover3.mp3",
+      "label": "Effleurement clair",
+      "source": "Kenney, Ui Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/rollover5.mp3",
+      "label": "Effleurement feutré",
+      "source": "Kenney, Ui Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/tick_001.mp3",
+      "label": "Tic léger",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/tick_002.mp3",
+      "label": "Tic bois",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/scroll_001.mp3",
+      "label": "Frottement",
+      "source": "Kenney, Interface Sounds (CC0)"
+    }
+  ],
+  "press": [
+    {
+      "file": "audio/ui/click1.mp3",
+      "label": "Clic net",
+      "source": "Kenney, Ui Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/click3.mp3",
+      "label": "Clic rond",
+      "source": "Kenney, Ui Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/switch2.mp3",
+      "label": "Interrupteur",
+      "source": "Kenney, Ui Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/switch7.mp3",
+      "label": "Interrupteur sec",
+      "source": "Kenney, Ui Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/switch15.mp3",
+      "label": "Bouton bakélite",
+      "source": "Kenney, Ui Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/click_002.mp3",
+      "label": "Clic plastique",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/switch_003.mp3",
+      "label": "Commutateur",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/metalClick.mp3",
+      "label": "Clic métal",
+      "source": "Kenney, Rpg Audio (CC0)"
+    }
+  ],
+  "paper": [
+    {
+      "file": "audio/ui/bookFlip1.mp3",
+      "label": "Page tournée 1",
+      "source": "Kenney, Rpg Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/bookFlip2.mp3",
+      "label": "Page tournée 2",
+      "source": "Kenney, Rpg Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/bookFlip3.mp3",
+      "label": "Page tournée 3",
+      "source": "Kenney, Rpg Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/bookPlace1.mp3",
+      "label": "Carton posé",
+      "source": "Kenney, Rpg Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/cloth1.mp3",
+      "label": "Tissu",
+      "source": "Kenney, Rpg Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/scroll_003.mp3",
+      "label": "Glissement",
+      "source": "Kenney, Interface Sounds (CC0)"
+    }
+  ],
+  "pin": [
+    {
+      "file": "audio/ui/pluck_001.mp3",
+      "label": "Pincement 1",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/pluck_002.mp3",
+      "label": "Pincement 2",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/select_002.mp3",
+      "label": "Sélection",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/glass_002.mp3",
+      "label": "Verre",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/toggle_002.mp3",
+      "label": "Bascule",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/drop_002.mp3",
+      "label": "Goutte",
+      "source": "Kenney, Interface Sounds (CC0)"
+    }
+  ],
+  "open": [
+    {
+      "file": "audio/ui/doorOpen_1.mp3",
+      "label": "Porte qui s’ouvre 1",
+      "source": "Kenney, Rpg Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/doorOpen_2.mp3",
+      "label": "Porte qui s’ouvre 2",
+      "source": "Kenney, Rpg Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/bookOpen.mp3",
+      "label": "Livre ouvert",
+      "source": "Kenney, Rpg Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/open_002.mp3",
+      "label": "Ouverture douce",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/maximize_003.mp3",
+      "label": "Déploiement",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/metalLatch.mp3",
+      "label": "Loquet",
+      "source": "Kenney, Rpg Audio (CC0)"
+    }
+  ],
+  "close": [
+    {
+      "file": "audio/ui/doorClose_1.mp3",
+      "label": "Porte qui se ferme 1",
+      "source": "Kenney, Rpg Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/doorClose_2.mp3",
+      "label": "Porte qui se ferme 2",
+      "source": "Kenney, Rpg Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/doorClose_4.mp3",
+      "label": "Porte qui se ferme 3",
+      "source": "Kenney, Rpg Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/bookClose.mp3",
+      "label": "Livre fermé",
+      "source": "Kenney, Rpg Audio (CC0)"
+    },
+    {
+      "file": "audio/ui/close_002.mp3",
+      "label": "Fermeture douce",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/minimize_003.mp3",
+      "label": "Repli",
+      "source": "Kenney, Interface Sounds (CC0)"
+    }
+  ],
+  "arrive": [
+    {
+      "file": "audio/ui/confirmation_001.mp3",
+      "label": "Confirmation 1",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/confirmation_002.mp3",
+      "label": "Confirmation 2",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/confirmation_004.mp3",
+      "label": "Confirmation 3",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/bong_001.mp3",
+      "label": "Gong",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/glass_003.mp3",
+      "label": "Verre tinté",
+      "source": "Kenney, Interface Sounds (CC0)"
+    },
+    {
+      "file": "audio/ui/impactBell_heavy_001.mp3",
+      "label": "Cloche",
+      "source": "Kenney, Impact Sounds (CC0)"
+    }
+  ]
+}

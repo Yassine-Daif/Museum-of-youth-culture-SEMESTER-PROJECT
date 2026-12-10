@@ -1,0 +1,278 @@
+/* Room 4: a darkroom bench seen from above. Every position below is a share of the bench photograph
+   (public/rooms/darkroom.webp, 1536 x 1152), which always covers the plate. */
+.ph-plate {
+  container-type: size;
+  background: #120806;
+}
+.ph-bench {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 133.334cqh);
+  aspect-ratio: 4 / 3;
+  translate: -50% -50%;
+}
+.ph-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+}
+.ph-defs {
+  position: absolute;
+}
+
+/* ---------------------------------------------------------------- the developing tray */
+.ph-tray {
+  position: absolute;
+  left: 14.2%;
+  top: 16.8%;
+  width: 47.2%;
+  height: 43.6%;
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none;
+}
+.ph-tray:focus-visible {
+  outline: 2px dashed rgba(241, 217, 201, 0.6);
+  outline-offset: 4px;
+}
+.ph-tray.is-rocking {
+  cursor: grabbing;
+}
+.ph-liquid {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.5%;
+}
+.ph-print {
+  position: absolute;
+  inset: 11% 10%;
+  rotate: calc(var(--tilt, 0deg) * 0.35);
+  translate: calc(var(--tilt, 0deg) / 1deg * 0.6%) 0;
+  filter: url(#ph-liquid);
+  box-shadow: 0 2px 6px rgba(40, 0, 0, 0.35);
+}
+.ph-print img,
+.ph-paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ph-print img {
+  object-fit: cover;
+}
+/* under the safelight everything is red; once fixed, the light goes on */
+.ph-liquid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 70, 50, 0.42);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: opacity 1.2s;
+}
+.ph-tray.is-fixed .ph-liquid::after {
+  opacity: 0.25;
+}
+.ph-sheen {
+  position: absolute;
+  inset: -20% -40%;
+  background: linear-gradient(100deg, transparent 38%, rgba(255, 220, 200, 0.16) 47%, rgba(255, 255, 255, 0.05) 52%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- development meter, under the tray */
+.ph-dev {
+  position: absolute;
+  left: 14.2%;
+  top: 66.4%;
+  width: 47.2%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+  align-items: center;
+  color: #f1d9c9;
+}
+.ph-dev-label {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font: 700 0.68rem/1 var(--sign);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.ph-meter {
+  position: relative;
+  grid-row: 2;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.ph-meter i {
+  position: absolute;
+  inset: 0;
+  background: #e2422e;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+/* the right moment: 85 to 110 per cent of a full development, on a 0 to 140 scale */
+.ph-meter-ok {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 60.7%;
+  width: 17.9%;
+  border: 1px solid rgba(241, 217, 201, 0.85);
+}
+.ph-fix {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  padding: 0.6rem 0.9rem;
+  background: #f1e9d8;
+  color: #1b1210;
+  font: 400 1.05rem/1 var(--display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 0 #6b4a3a;
+  transition: opacity 0.2s;
+}
+.ph-fix:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------------------------------------------------------------- the strip of negatives, printed as a contact */
+.ph-sheet {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 75.5%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6%;
+  padding: 1.7% 1.2% 2.6%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9px, rgba(255, 236, 220, 0.55) 9px 15px, transparent 15px 22px) 0 4px / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 9px, rgba(255, 236, 220, 0.55) 9px 15px, transparent 15px 22px) 0 calc(100% - 4px) / 100% 5px no-repeat,
+    #0c0a09;
+  rotate: -0.8deg;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+}
+.ph-frame {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  overflow: visible;
+  background: #000;
+  cursor: zoom-in;
+}
+.ph-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1) contrast(1.05) brightness(0.92);
+  user-select: none;
+}
+.ph-num {
+  position: absolute;
+  right: 4px;
+  bottom: -1.15rem;
+  font: 700 0.6rem/1 var(--type);
+  color: #f0a24a;
+}
+.ph-edge {
+  position: absolute;
+  left: 1.2%;
+  bottom: 0.25rem;
+  margin: 0;
+  font: 700 0.55rem/1 var(--type);
+  letter-spacing: 0.3em;
+  color: rgba(240, 162, 74, 0.8);
+  pointer-events: none;
+}
+/* the grease pencil: drawn only on the ringed frame */
+.ph-ring {
+  position: absolute;
+  inset: -12% -8%;
+  width: 116%;
+  height: 124%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+}
+.ph-frame.is-ringed .ph-ring {
+  opacity: 1;
+}
+.ph-ring path {
+  fill: none;
+  stroke: #e3261b;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.ph-frame.is-ringed .ph-ring path {
+  stroke-dashoffset: 0;
+}
+
+/* ---------------------------------------------------------------- the loupe */
+.ph-loupe {
+  position: absolute;
+  z-index: 3;
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+  border-radius: 50%;
+  border: 7px solid #b48a46;
+  box-shadow:
+    0 0 0 2px #5a3f1c,
+    0 18px 30px rgba(0, 0, 0, 0.55),
+    inset 0 0 18px rgba(0, 0, 0, 0.45);
+  background-color: #000;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.ph-loupe.is-on {
+  opacity: 1;
+}
+
+.ph-pick {
+  white-space: normal;
+  max-width: 80%;
+  text-align: center;
+  line-height: 1.35;
+}
+.ph-print-btn {
+  position: absolute;
+  z-index: 3;
+  right: 16px;
+  top: 14px;
+  padding: 0.65rem 1rem;
+  background: var(--red);
+  color: #fff;
+  font: 700 0.72rem/1 var(--sign);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 0 #6d0f0c;
+}
+@media (max-width: 900px) {
+  .ph-plate {
+    position: relative;
+    aspect-ratio: 4 / 3;
+  }
+  .ph-loupe {
+    width: 110px;
+    height: 110px;
+    margin: -55px 0 0 -55px;
+  }
+}

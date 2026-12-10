@@ -1,0 +1,103 @@
+// The five real jackets of room 3 and what every mark on them says.
+// Geometry (cut-outs, outlines) comes from public/jackets/jackets.json, built by tools/jackets/make_jackets.py.
+// tag: which reading note a mark unlocks: club (who you ride with), place (where you have been),
+// words (words on leather), date (how a jacket dates itself). 'hand' marks only count towards reading a jacket.
+// wear: centre x, centre y and radius of the back, as fractions of the photo width / height / width,
+// cropped round for the rider's back patch on the map.
+
+export const TAGS = { club: 0, place: 1, words: 2, date: 3 };
+
+export const JACKETS = [
+  {
+    id: 'brian',
+    name: 'Brian the Rocker',
+    date: 'c. 1962–64',
+    caption: 'A painted and studded back, photographed in a café.',
+    credit: 'Photographer unknown. From the exhibition’s research deck; source to be confirmed.',
+    wear: [0.486, 0.676, 0.3],
+    hot: {
+      name: { tag: 'words', t: 'A name for the road', o: 'Painted lettering', x: 'BRIAN THE ROCKER: a first name and a tribe, across the yoke. The owner signs his work for whoever rides behind him.' },
+      fiftynine: { tag: 'club', t: 'The 59 Club', o: 'Club badge, ringed with studs', x: 'Founded in 1959 by the Rev. John Oates at a church youth club in Hackney Wick. From 1962 Father Bill Shergold opened it to motorcyclists, and its badge went on their backs.' },
+      join: { tag: 'words', t: 'A sermon on leather', o: 'Painted slogan', x: 'JOIN THE 59 CLUB AND BECOME A CHRISTIAN RIDER! The club was run by Anglican priests. Their recruiting line, painted on a rocker’s back: loyalty, advertising and a wink at once.' },
+      guess: { tag: 'hand', t: 'Guess who?', o: 'Painted caricature', x: 'A cartoon face and a question. Backs carried in-jokes that only the café crowd could answer.' },
+      over: { tag: 'words', t: 'It could be you', o: 'Painted coffin', x: 'A coffin between IT’S ALL OVER and IT COULD BE YOU. Riders joked about death on the road: crashes were common and nobody had to wear a helmet.' },
+      felix: { tag: 'hand', t: 'A cartoon cat', o: 'Painted freehand', x: 'A grinning cat with a black eye, in the manner of Felix the Cat (1919). Owners copied cartoons by hand: the drawing is borrowed, the bruise is theirs.' },
+      biffo: { tag: 'hand', t: 'Biffo the Bear', o: 'Painted comic hero', x: 'Biffo the Bear was the cover star of The Beano, the children’s comic, from 1948. Many rockers were barely out of school: their jackets still quote their childhood reading.' },
+      marples: { tag: 'date', t: 'Must Marples end this way?', o: 'Painted cartoon', x: 'A cyclist rolls towards a gallows. Ernest Marples, Minister of Transport from 1959 to 1964, was famous for posing on a bicycle and brought in the MOT test. The joke dates the jacket to his years in office.' },
+      dennis: { tag: 'hand', t: 'Dennis the Menace', o: 'Painted comic hero', x: 'The Beano’s Dennis the Menace, created in 1951: a boy who never does what he is told. A fitting mascot for a rocker.' },
+      wanted: { tag: 'words', t: 'Small ads', o: 'Painted slogan', x: 'YOUNG SEXY GIRL URGENTLY WANTED: a parody of a newspaper small ad. Bravado for the café audience, and a reminder that the scene was mostly young men.' },
+      good: { tag: 'words', t: 'An old rhyme', o: 'Painted verse', x: '“So much good in the worst of us, so much bad in the best of us”: an old rhyme at the hem. It reads like a reply to anyone who judged rockers by their leather.' },
+    },
+  },
+  {
+    id: 'wot',
+    name: 'Wot! No bike?',
+    date: '1960s',
+    caption: 'A rider beside his café racer, outside a brick building.',
+    credit: 'Photographer unknown. From the exhibition’s research deck; source to be confirmed.',
+    wear: [0.47, 0.37, 0.17],
+    hot: {
+      slogan: { tag: 'words', t: 'Wot! No bike?', o: 'Hand-painted slogan', x: '“Wot, no…?” was the wartime graffiti of Mr Chad, complaining about rationing. These riders grew up with it. Painted beside his own bike, the complaint becomes a boast.' },
+      tiger: { tag: 'hand', t: 'The tiger', o: 'Painted freehand', x: 'A roaring tiger in white paint. Triumph called its sports twins Tiger: for those who know, the beast doubles as a badge of make.' },
+      collar: { tag: 'hand', t: 'Studded collar', o: 'Hardware', x: 'Studs were bought by the packet and pushed through the leather one by one. No two collars share a pattern.' },
+      belt: { tag: 'hand', t: 'Studded belt', o: 'Hardware', x: 'The jacket’s own belt, studded to match the collar. Metal catches the light of a café forecourt at night.' },
+      helmet: { tag: 'date', t: 'On the mirror', o: 'Open-face helmet', x: 'Hung on the mirror, not on his head. Crash helmets only became compulsory for motorcyclists in Britain on 1 June 1973.' },
+      machine: { tag: 'hand', t: 'His machine', o: 'Café racer', x: 'Long alloy tank, low bars, swept-back pipes: a road bike stripped to look like a racer. The bike and the jacket are one outfit, which is the whole joke of the slogan.' },
+      forecourt: { tag: 'place', t: 'The forecourt', o: 'In the background', x: 'More bikes and riders gathered behind him. Riders met at the roadside: a café, a garage, a lay-by. The place mattered as much as the ride.' },
+    },
+  },
+  {
+    id: 'places',
+    name: 'Fifty Nine Club',
+    date: 'c. 1970',
+    caption: 'A member’s back covered in badges, place names and chains.',
+    credit: 'Photographer unknown. From the exhibition’s research deck; source to be confirmed.',
+    wear: [0.42, 0.48, 0.34],
+    hot: {
+      tab: { tag: 'club', t: 'Fifty Nine Club', o: 'Shoulder tab', x: 'The club’s name across the shoulders, like a regiment’s title. Anyone behind you knew where you came from.' },
+      west: { tag: 'place', t: 'Seaside runs', o: 'Painted list', x: 'BLACKPOOL, MINEHEAD, BRIGHTON, RYDE, RHYL, PRESTATYN: seaside towns reached on bank-holiday runs. The list grows with every trip, like stamps in a passport.' },
+      east: { tag: 'place', t: 'Home and away', o: 'Painted list', x: 'COVENTRY, HASTINGS, WESTON, EDMONTON, LEICESTER, LONDON. Triumph built its twins at Meriden, near Coventry: a pilgrimage as well as a run.' },
+      norton: { tag: 'hand', t: 'Norton', o: 'Painted logo', x: 'The Norton script, copied large across the back. Loyalty to a make was as public as loyalty to a club.' },
+      easy: { tag: 'date', t: 'Easy Rider', o: 'Printed badge', x: 'A badge for the film Easy Rider (1969). American chopper culture was arriving: this back belongs to the years after the first ton-up boys.' },
+      redditch: { tag: 'place', t: 'Redditch', o: 'Painted name', x: 'Redditch, Worcestershire, home of Royal Enfield. Its motto: “Made like a gun”.' },
+      fastback: { tag: 'date', t: '750 Fastback', o: 'Sticker', x: 'The Norton Commando 750 Fastback came out in 1969. With the Easy Rider badge, it dates this back to around 1970: the look outlived the decade.' },
+      kuhn: { tag: 'hand', t: 'Gus Kuhn', o: 'Dealer badge', x: 'Gus Kuhn, a Norton dealer in south London that also raced Commandos. Dealer badges said where a bike was bought and looked after.' },
+      chains: { tag: 'hand', t: 'Chains', o: 'Hardware', x: 'Chains hang from the shoulders and studs ring every badge. Heavier, louder, and impossible to mistake for a shop jacket.' },
+    },
+  },
+  {
+    id: 'reunion',
+    name: 'Rockers Reunion',
+    date: '2014',
+    caption: 'A back at the Ace Cafe Rockers Reunion, London.',
+    credit: 'Photo REDMAXSPEEDSHOP.COM, “Ace Cafe Rockers Reunion 2014”, CC BY-SA 2.0, via Flickr. Cropped.',
+    wear: [0.35, 0.6, 0.4],
+    hot: {
+      party: { tag: 'place', t: 'Across the Channel', o: 'Embroidered patch', x: 'ROCKERS PARTY, Ton Up Day France, Boulogne-sur-Mer. Today the scene is international: riders cross the Channel for each other’s rallies.' },
+      ace: { tag: 'club', t: 'Rockers', o: 'Back patch', x: 'An ace of spades, chequered flags and a chain. The Ace Cafe closed in 1969; since 1994 a reunion has brought riders back to the North Circular every September.' },
+      winter: { tag: 'place', t: 'Winterblat IV', o: 'Ride patch', x: 'TON-UP LONDON, WINTERBLAT IV, in an ace of clubs. A patch earned by riding: “blat” is British biker slang for a fast run.' },
+      cards: { tag: 'hand', t: 'A hand of aces', o: 'Woven patch', x: 'A fan of aces with a skull and crossed pistons. The playing card is the scene’s oldest emblem: the Ace was the café.' },
+      club: { tag: 'club', t: 'Fifty Nine Club', o: 'Name strip', x: 'Fifty years on, the 59 Club’s name is still sewn on. The club survives, and so does the habit of saying who you ride with.' },
+      rocker: { tag: 'words', t: 'A “rocker”', o: 'Curved bottom patch', x: 'In patch language, the curved strip at the hem is itself called a rocker. Here it says the word twice: the patch and the tribe.' },
+      tank: { tag: 'date', t: 'Behind him', o: 'In the background', x: 'A chequered helmet and a striped tank on a modern machine. The reunion keeps the 1960s look alive on new motorcycles.' },
+    },
+  },
+  {
+    id: 'goodwood',
+    name: 'Pin-up man',
+    date: '2012',
+    caption: 'A collector of pin badges, photographed at Goodwood.',
+    credit: 'Photo Leo Herbert, “Pin Up man”, CC BY-NC-SA 2.0, via Flickr.',
+    wear: [0.45, 0.55, 0.32],
+    hot: {
+      collar: { tag: 'club', t: 'A clerical collar', o: 'Shirt', x: 'A priest’s collar under a biker’s jacket. The 59 Club was founded and run by Anglican priests, who rode with their members.' },
+      fiftynine: { tag: 'club', t: '59', o: 'Sleeve patch and pins', x: 'The 59 Club again, on the sleeve and in enamel on the lapels. Membership is worn more than once.' },
+      ace: { tag: 'place', t: 'Ace of clubs', o: 'Enamel pins', x: 'Small ace pins from the Ace Cafe on the North Circular Road, stop 1 of this ride. Each reunion has its own pin.' },
+      owners: { tag: 'club', t: 'Owners’ clubs', o: 'Enamel pins', x: 'Norton Owners Club, Triumph Owners MCC: clubs built around a make. Riding an old British bike today means joining its owners.' },
+      oil: { tag: 'hand', t: 'Brands', o: 'Enamel pins', x: 'Shell, Esso, Total, Castrol, NGK spark plugs, Bell helmets: the brands of the garage, worn like medals.' },
+      lost: { tag: 'date', t: 'Lost makers', o: 'Enamel pins', x: 'James stopped making motorcycles in 1966; Villiers, which built engines for many small British makers, was absorbed into Norton-Villiers that year. These pins remember an industry.' },
+      goodwood: { tag: 'date', t: 'Goodwood Revival', o: 'Paddock pass', x: 'A pass for the Goodwood Revival, a historic race meeting held each September since 1998, where visitors dress in period clothes.' },
+      tab: { tag: 'hand', t: 'Norton', o: 'Shoulder tab', x: 'NORTON in an arc on the shoulder. Norton left Bracebridge Street, Birmingham, in 1963 for Woolwich in London.' },
+    },
+  },
+];
